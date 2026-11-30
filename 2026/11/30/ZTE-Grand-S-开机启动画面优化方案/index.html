@@ -20,21 +20,21 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"sunjunior.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":340,"width_dual_column":280,"display":"post","padding":18,"offset":12,"b2t":true,"scrollpercent":true},"hljswrap":true,"codeblock":{"theme":{"light":"github","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="设备：ZTE Grand S（ZTE-Grand-S &#x2F; APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO &#x2F; 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 顺">
+    <meta name="description" content="设备：ZTE Grand S（ZTE-Grand-S &#x2F; APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO &#x2F; 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 最">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ZTE Grand S 开机启动画面优化：ZTE LOGO 换成 Arch 控制台、全流程横屏">
 <meta property="og:url" content="https://sunjunior.github.io/2026/11/30/ZTE-Grand-S-%E5%BC%80%E6%9C%BA%E5%90%AF%E5%8A%A8%E7%94%BB%E9%9D%A2%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%88/index.html">
 <meta property="og:site_name" content="sunjunior的个人技术博客">
-<meta property="og:description" content="设备：ZTE Grand S（ZTE-Grand-S &#x2F; APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO &#x2F; 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 顺">
+<meta property="og:description" content="设备：ZTE Grand S（ZTE-Grand-S &#x2F; APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO &#x2F; 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 最">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-bootscreen/00-before-splash-zte.png">
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-bootscreen/01-after-splash-arch.png">
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-bootscreen/02-after-console-boot.png">
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-bootscreen/03-after-consolehome.png">
 <meta property="article:published_time" content="2026-11-29T16:46:00.000Z">
-<meta property="article:modified_time" content="2026-11-29T16:46:00.000Z">
+<meta property="article:modified_time" content="2026-11-30T01:10:00.000Z">
 <meta property="article:author" content="sunjunior">
-<meta property="article:tag" content="Android, ZTE Grand S, 开机画面, splash, bootanimation, bootlogd, framework, 逆向工程, Android 4.1, 锁屏, Keyguard, WiFi, WCNSS, smali, 横屏, 折腾记录">
+<meta property="article:tag" content="Android, ZTE Grand S, 开机画面, splash, bootanimation, bootlogd, framework, 逆向工程, Android 4.1, 锁屏, Keyguard, smali, 横屏, 折腾记录">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:image" content="https://sunjunior.github.io/img/zte-bootscreen/00-before-splash-zte.png">
 
@@ -170,8 +170,7 @@
 bionic 兼容）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BC%80%E6%9C%BA%E9%92%A9%E5%AD%90"><span class="nav-text">4.4 开机钩子</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%B4%E6%97%B6%E5%85%B3%E9%97%AD"><span class="nav-text">4.5 临时关闭</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#consolehome-%E6%94%B9%E5%8C%85%E5%90%8D-%E6%A8%AA%E5%B1%8F-manifest"><span class="nav-text">5. ConsoleHome 改包名 + 横屏
 manifest</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%8C%E6%99%AF%E7%B3%BB%E7%BB%9F%E5%BC%BA%E5%88%B6%E6%A0%A1%E9%AA%8C%E7%AD%BE%E5%90%8D"><span class="nav-text">5.1 背景：系统强制校验签名</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%A1%88%E6%94%B9%E5%8C%85%E5%90%8D-%E6%96%B0%E5%AF%86%E9%92%A5%E9%87%8D%E7%AD%BE"><span class="nav-text">5.2 方案：改包名 + 新密钥重签</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%87%E6%B8%A1%E9%98%B6%E6%AE%B5%E6%8B%A8%E5%8F%B7%E7%95%8C%E9%9D%A2incallscreen"><span class="nav-text">6.
 过渡阶段：拨号界面（InCallScreen）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%B0%E8%B1%A1%E4%B8%8E%E5%AE%9A%E4%BD%8D"><span class="nav-text">6.1 现象与定位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%84%E7%90%86"><span class="nav-text">6.2 处理</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%87%E6%B8%A1%E9%98%B6%E6%AE%B5%E9%94%81%E5%B1%8Fkeyguard"><span class="nav-text">7. 过渡阶段：锁屏（Keyguard）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E7%94%A8%E6%88%B7%E6%80%81%E5%85%B3%E4%B8%8D%E6%8E%89"><span class="nav-text">7.1 为什么用户态关不掉</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%84%E7%90%86patch-android.policy.jar"><span class="nav-text">7.2 处理：patch
-android.policy.jar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A1%8C%E9%9D%A2%E9%A6%96%E5%B8%A7%E7%AB%96%E5%B1%8F%E5%B7%B2%E8%A7%A3%E5%86%B3"><span class="nav-text">8. 桌面首帧竖屏：已解决</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%B0%E8%B1%A1"><span class="nav-text">8.1 现象</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0"><span class="nav-text">8.2 原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88%E4%B8%A4%E6%AD%A5"><span class="nav-text">8.3 最终方案（两步）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%E8%BF%9E%E7%BB%AD%E4%B8%A4%E6%AC%A1%E9%87%8D%E5%90%AF"><span class="nav-text">8.4 实测结果（连续两次重启）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8E%E5%9B%9E%E6%BB%9A"><span class="nav-text">8.5 文件与回滚</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#wifi-%E7%86%84%E5%B1%8F%E6%96%AD%E8%81%94%E6%A0%B9%E5%9B%A0%E5%88%86%E6%9E%90%E4%B8%8E%E4%BF%AE%E5%A4%8D"><span class="nav-text">9. WiFi
-熄屏断联：根因分析与修复</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%B0%E8%B1%A1-1"><span class="nav-text">9.1 现象</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%92%E6%9F%A5%E8%BF%87%E7%A8%8B"><span class="nav-text">9.2 排查过程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A0%B9%E5%9B%A0"><span class="nav-text">9.3 根因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E5%A4%8D"><span class="nav-text">9.4 修复</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E7%BB%93%E6%9E%9C"><span class="nav-text">9.5 验证结果</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A"><span class="nav-text">9.6 回滚</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">9.7 注意事项</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E6%B1%87%E6%80%BB"><span class="nav-text">10. 测试数据汇总</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8E%E5%9B%9E%E6%BB%9A-1"><span class="nav-text">11. 文件与回滚</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%92%E6%A1%A3%E7%9B%AE%E5%BD%95"><span class="nav-text">11.1 归档目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E5%A4%87%E4%BB%BD"><span class="nav-text">11.2 关键备份</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E9%94%AE%E5%9B%9E%E6%BB%9A%E8%A6%81%E7%82%B9"><span class="nav-text">11.3 一键回滚要点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">12. 风险与注意事项</span></a></li></ol></div>
+android.policy.jar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A1%8C%E9%9D%A2%E9%A6%96%E5%B8%A7%E7%AB%96%E5%B1%8F%E5%B7%B2%E8%A7%A3%E5%86%B3"><span class="nav-text">8. 桌面首帧竖屏：已解决</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%B0%E8%B1%A1"><span class="nav-text">8.1 现象</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8E%9F%E5%9B%A0"><span class="nav-text">8.2 原因</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E7%BB%88%E6%96%B9%E6%A1%88%E4%B8%A4%E6%AD%A5"><span class="nav-text">8.3 最终方案（两步）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%B5%8B%E7%BB%93%E6%9E%9C%E8%BF%9E%E7%BB%AD%E4%B8%A4%E6%AC%A1%E9%87%8D%E5%90%AF"><span class="nav-text">8.4 实测结果（连续两次重启）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8E%E5%9B%9E%E6%BB%9A"><span class="nav-text">8.5 文件与回滚</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B5%8B%E8%AF%95%E6%95%B0%E6%8D%AE%E6%B1%87%E6%80%BB"><span class="nav-text">9. 测试数据汇总</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E4%B8%8E%E5%9B%9E%E6%BB%9A-1"><span class="nav-text">10. 文件与回滚</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%BD%92%E6%A1%A3%E7%9B%AE%E5%BD%95"><span class="nav-text">10.1 归档目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E5%A4%87%E4%BB%BD"><span class="nav-text">10.2 关键备份</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E9%94%AE%E5%9B%9E%E6%BB%9A%E8%A6%81%E7%82%B9"><span class="nav-text">10.3 一键回滚要点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A3%8E%E9%99%A9%E4%B8%8E%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">11. 风险与注意事项</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -252,7 +251,7 @@ android.policy.jar</span></a></li></ol></li><li class="nav-item nav-level-2"><a 
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="ZTE Grand S 开机启动画面优化：ZTE LOGO 换成 Arch 控制台、全流程横屏 | sunjunior的个人技术博客">
-      <meta itemprop="description" content="设备：ZTE Grand S（ZTE-Grand-S &#x2F; APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO &#x2F; 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 顺...">
+      <meta itemprop="description" content="设备：ZTE Grand S（ZTE-Grand-S &#x2F; APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO &#x2F; 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 最...">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -266,8 +265,9 @@ android.policy.jar</span></a></li></ol></li><li class="nav-item nav-level-2"><a 
         <i class="far fa-calendar"></i>
       </span>
       <span class="post-meta-item-text">发表于</span>
+      
 
-      <time title="创建时间：2026-11-30 00:46:00" itemprop="dateCreated datePublished" datetime="2026-11-30T00:46:00+08:00">2026-11-30</time>
+      <time title="创建时间：2026-11-30 00:46:00 / 修改时间：09:10:00" itemprop="dateCreated datePublished" datetime="2026-11-30T00:46:00+08:00">2026-11-30</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -289,7 +289,7 @@ android.policy.jar</span></a></li></ol></li><li class="nav-item nav-level-2"><a 
     </span>
 </div>
 
-            <div class="post-description">设备：ZTE Grand S（ZTE-Grand-S / APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO / 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 顺...</div>
+            <div class="post-description">设备：ZTE Grand S（ZTE-Grand-S / APQ8064），Android 4.1.2（API 16），已 root 时间：2026-11-29 ~ 2026-11-30 目标： 去掉 ZTE 原厂开机 LOGO / 动画，替换为 Arch Linux 风格的字符界面； 整个开机过程（LOGO、动画、日志、桌面）统一为横屏； 消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）； 最...</div>
         </div>
       </header>
 
@@ -306,7 +306,6 @@ android.policy.jar</span></a></li></ol></li><li class="nav-item nav-level-2"><a 
 风格的字符界面；</li>
 <li>整个开机过程（LOGO、动画、日志、桌面）统一为<strong>横屏</strong>；</li>
 <li>消除开机过程中短暂出现的竖屏界面（拨号界面、锁屏）；</li>
-<li>顺手修复熄屏后 WiFi 掉线。</li>
 </ol></li>
 <li>最终效果：<br />
 <strong>Arch fastfetch 横屏画面 → 绿字控制台启动日志（横屏）→
@@ -570,7 +569,7 @@ android.policy.jar</h3>
 <code>classes.dex</code>。</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">adb push policy_patched.jar /data/local/tmp/</span><br><span class="line">adb shell su -c <span class="string">&#x27;/system/bin/mount -o rw,remount /system;</span></span><br><span class="line"><span class="string">  busybox cat /data/local/tmp/policy_patched.jar &gt; /system/framework/android.policy.jar;</span></span><br><span class="line"><span class="string">  busybox chmod 644 /system/framework/android.policy.jar;</span></span><br><span class="line"><span class="string">  busybox chown 0:0 /system/framework/android.policy.jar; sync&#x27;</span></span><br><span class="line">adb reboot</span><br></pre></td></tr></table></figure>
 <p>效果（实测）：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">无任何 doKeyguard: showing the lock screen</span><br><span class="line">无 Window Manager Crash</span><br><span class="line">桌面正常、WiFi 正常</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">无任何 doKeyguard: showing the lock screen</span><br><span class="line">无 Window Manager Crash</span><br><span class="line">桌面正常、联网正常</span><br></pre></td></tr></table></figure>
 <p>回滚：<code>/data/local/tmp/android.policy.jar.orig</code>（原始 jar
 备份）。</p>
 <blockquote>
@@ -646,128 +645,7 @@ bootlogd：<code>reuse-20261129/boot-console/bootlogd</code>（覆盖+交还逻�
 <p>回滚：</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">adb shell su -c <span class="string">&#x27;/system/bin/mount -o rw,remount /system;</span></span><br><span class="line"><span class="string">  busybox cat /data/local/tmp/services.jar.orig &gt; /system/framework/services.jar;</span></span><br><span class="line"><span class="string">  busybox chmod 644 /system/framework/services.jar; sync&#x27;</span></span><br><span class="line">adb reboot</span><br></pre></td></tr></table></figure>
 <hr />
-<h2 id="wifi-熄屏断联根因分析与修复">9. WiFi
-熄屏断联：根因分析与修复</h2>
-<h3 id="现象-1">9.1 现象</h3>
-<ul>
-<li>熄屏一段时间后，手机 <strong>ping 不通、ADB/sshd
-断开</strong>；</li>
-<li>按电源键唤醒后立即恢复，表现为“WiFi 还关联着，但不响应
-ARP/ping”；</li>
-<li>曾出现熄屏 6 小时后完全离线：13:31 熄屏，直到 19:36
-唤醒才恢复。</li>
-</ul>
-<h3 id="排查过程">9.2 排查过程</h3>
-<ol type="1">
-<li>确认系统层：<code>wifi_sleep_policy=2</code>（Never
-sleep），理论上熄屏保持 WiFi；</li>
-<li>关闭 WCNSS
-芯片省电（<code>gEnableImps/gEnableBmps/gEnableSuspend=0</code>）后，<br />
-短时（约 5 分钟）熄屏测试可以保持在线；</li>
-<li>但<strong>重启后又会掉线</strong>。检查发现
-<code>/data/misc/wifi/WCNSS_qcom_cfg.ini</code><br />
-的 mtime 等于开机时间，且 md5 与 <code>/persist</code> 完全一致 →
-每次开机被覆盖；</li>
-<li>在 <code>/init.target.rc</code> 找到覆盖逻辑（第 191 行）：</li>
-</ol>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">copy /persist/WCNSS_qcom_cfg.ini /data/misc/wifi/WCNSS_qcom_cfg.ini</span><br></pre></td></tr></table></figure>
-<ol start="5" type="1">
-<li><code>dmesg</code> 抓到关键证据：</li>
-</ol>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">early_suspend: calling hdd_suspend_wlan [wlan]   ← 熄屏时 WLAN 主机驱动被挂起</span><br><span class="line">late_resume: calling hdd_resume_wlan [wlan]      ← 唤醒后才恢复</span><br></pre></td></tr></table></figure>
-<ol start="6" type="1">
-<li>此时唤醒锁 <code>aurora_wifi</code>
-仍然持有，但驱动依旧被挂起：<br />
-<strong>唤醒锁只能阻止 CPU 深睡，挡不住内核 <code>early_suspend</code>
-对 WLAN 驱动的挂起</strong>。</li>
-</ol>
-<h3 id="根因">9.3 根因</h3>
-<ul>
-<li><code>/persist/WCNSS_qcom_cfg.ini</code>（源头）仍是原厂值：</li>
-</ul>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">gEnableImps</span>=<span class="number">1</span>      <span class="comment"># IMPS 空闲省电</span></span><br><span class="line"><span class="attr">gEnableBmps</span>=<span class="number">1</span>      <span class="comment"># BMPS 省电</span></span><br><span class="line"><span class="attr">gEnableSuspend</span>=<span class="number">3</span>   <span class="comment"># 允许 suspend / 深度睡眠</span></span><br></pre></td></tr></table></figure>
-<ul>
-<li>每次开机 init 把 <code>/persist</code> 的这份配置复制到
-<code>/data</code>，覆盖掉我们改过的<br />
-<code>0/0/0</code>；</li>
-<li><code>gEnableSuspend=3</code> 使熄屏时 <code>early_suspend</code>
-调用 <code>hdd_suspend_wlan</code> 挂起 WLAN<br />
-驱动，手机不再响应 ping/ADB，直到唤醒触发
-<code>hdd_resume_wlan</code>。</li>
-</ul>
-<h3 id="修复">9.4 修复</h3>
-<p><strong>关键：改源头 <code>/persist</code>，而不是只改
-<code>/data</code>。</strong></p>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1) 修改 /persist/WCNSS_qcom_cfg.ini</span></span><br><span class="line"><span class="comment">#    通过原 inode 写回，保持 owner/mode</span></span><br><span class="line">busybox sed -e <span class="string">&#x27;s/^gEnableImps=1/gEnableImps=0/&#x27;</span> \</span><br><span class="line">             -e <span class="string">&#x27;s/^gEnableBmps=1/gEnableBmps=0/&#x27;</span> \</span><br><span class="line">             -e <span class="string">&#x27;s/^gEnableSuspend=3/gEnableSuspend=0/&#x27;</span> \</span><br><span class="line">             /persist/WCNSS_qcom_cfg.ini &gt; /data/local/tmp/wcnss_new.ini</span><br><span class="line">busybox <span class="built_in">cat</span> /data/local/tmp/wcnss_new.ini &gt; /persist/WCNSS_qcom_cfg.ini</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) 当前这次的 /data 也同步（下次开机会自动从 /persist 拷贝）</span></span><br><span class="line">busybox <span class="built_in">cat</span> /data/local/tmp/wcnss_new.ini &gt; /data/misc/wifi/WCNSS_qcom_cfg.ini</span><br></pre></td></tr></table></figure>
-<p>修复后配置：</p>
-<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">gEnableImps</span>=<span class="number">0</span></span><br><span class="line"><span class="attr">gEnableBmps</span>=<span class="number">0</span></span><br><span class="line"><span class="attr">gEnableSuspend</span>=<span class="number">0</span></span><br></pre></td></tr></table></figure>
-<p>补充说明：</p>
-<ul>
-<li><code>/system/etc/firmware/wlan/prima/WCNSS_qcom_cfg.ini</code>
-实际是指向<br />
-<code>/persist/WCNSS_qcom_cfg.ini</code>
-的<strong>软链</strong>，改源头后自动生效；</li>
-<li>保留开机唤醒锁
-<code>aurora_wifi</code>（<code>/system/etc/install-recovery.sh</code>）作为辅助；</li>
-<li>修复脚本归档在
-<code>reuse-20261129/wifi/fix_wcnss_persist.sh</code>。</li>
-</ul>
-<h3 id="验证结果">9.5 验证结果</h3>
-<table>
-<thead>
-<tr>
-<th>检查项</th>
-<th>结果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>熄屏测试</td>
-<td>6 分 36 秒（20:02–20:08）</td>
-</tr>
-<tr>
-<td>Ping</td>
-<td><strong>72/72 通，0 丢失</strong></td>
-</tr>
-<tr>
-<td>本次开机 <code>hdd_suspend_wlan</code></td>
-<td><strong>0 次</strong></td>
-</tr>
-<tr>
-<td><code>/persist</code> 配置</td>
-<td>0 / 0 / 0</td>
-</tr>
-<tr>
-<td><code>/data</code> 配置</td>
-<td>0 / 0 / 0，mtime = 开机时间（说明拷贝的是修好的源头）</td>
-</tr>
-<tr>
-<td>唤醒锁</td>
-<td><code>aurora_wifi</code> 持有</td>
-</tr>
-<tr>
-<td>重启后</td>
-<td>配置保持 0/0/0，不再被还原</td>
-</tr>
-</tbody>
-</table>
-<p>结论：<strong>重启后配置不会被覆盖，熄屏后 WiFi
-保持在线。</strong></p>
-<h3 id="回滚">9.6 回滚</h3>
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 恢复原厂省电配置（备份在 /data/misc/wifi/WCNSS_qcom_cfg.ini.bak-aurora）</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;busybox cat /data/misc/wifi/WCNSS_qcom_cfg.ini.bak-aurora &gt; /persist/WCNSS_qcom_cfg.ini&#x27;</span></span><br><span class="line">adb reboot</span><br></pre></td></tr></table></figure>
-<p>注意：只改 <code>/data</code> 的回滚会在下次开机被
-<code>/persist</code> 覆盖，必须改 <code>/persist</code>。</p>
-<h3 id="注意事项">9.7 注意事项</h3>
-<ul>
-<li>关闭 WCNSS
-省电后<strong>耗电会增加</strong>；本机长期插电使用，影响可接受；</li>
-<li>如果日后仍偶发掉线（例如路由器空闲踢线），可在开机脚本里加轻量
-keepalive<br />
-（定时 ping 网关），但当前 6 分钟熄屏测试与 0
-次驱动挂起已证明根因已消除。</li>
-</ul>
-<hr />
-<h2 id="测试数据汇总">10. 测试数据汇总</h2>
+<h2 id="测试数据汇总">9. 测试数据汇总</h2>
 <table>
 <thead>
 <tr>
@@ -804,17 +682,13 @@ keepalive<br />
 <td>桌面首帧</td>
 <td>已为横屏（rotation 1 早于 Displayed，连续两次验证）</td>
 </tr>
-<tr>
-<td>熄屏 WiFi</td>
-<td>72/72 ping 通</td>
-</tr>
 </tbody>
 </table>
 <hr />
-<h2 id="文件与回滚-1">11. 文件与回滚</h2>
-<h3 id="归档目录">11.1 归档目录</h3>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">D:\AndroidDev\work\zte-grand-s\reuse-20261129\</span><br><span class="line">├─ consolehome\   ConsoleHome 改包名/重签（含 consolehome.jks）</span><br><span class="line">├─ boot-console\  bootlogd 源码/二进制/字体/黑动画/开机钩子</span><br><span class="line">├─ splash\        Arch splash 生成脚本、镜像、效果图</span><br><span class="line">├─ wifi\          WCNSS 修复与诊断脚本</span><br><span class="line">├─ framework\     policy.jar 补丁（锁屏）、原始 jar、补丁 smali</span><br><span class="line">├─ tools\         fbinfo / fbhash 调试工具</span><br><span class="line">└─ README.md      详细命令与说明</span><br></pre></td></tr></table></figure>
-<h3 id="关键备份">11.2 关键备份</h3>
+<h2 id="文件与回滚-1">10. 文件与回滚</h2>
+<h3 id="归档目录">10.1 归档目录</h3>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">D:\AndroidDev\work\zte-grand-s\reuse-20261129\</span><br><span class="line">├─ consolehome\   ConsoleHome 改包名/重签（含 consolehome.jks）</span><br><span class="line">├─ boot-console\  bootlogd 源码/二进制/字体/黑动画/开机钩子</span><br><span class="line">├─ splash\        Arch splash 生成脚本、镜像、效果图</span><br><span class="line">├─ framework\     policy.jar 补丁（锁屏）、原始 jar、补丁 smali</span><br><span class="line">├─ tools\         fbinfo / fbhash 调试工具</span><br><span class="line">└─ README.md      详细命令与说明</span><br></pre></td></tr></table></figure>
+<h3 id="关键备份">10.2 关键备份</h3>
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -859,10 +733,10 @@ keepalive<br />
 </tr>
 </tbody>
 </table>
-<h3 id="一键回滚要点">11.3 一键回滚要点</h3>
+<h3 id="一键回滚要点">10.3 一键回滚要点</h3>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># splash</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;busybox dd if=/data/local/tmp/bk/splash.img of=/dev/block/mmcblk0p24 bs=4096; sync&#x27;</span></span><br><span class="line"><span class="comment"># 开机动画</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;busybox cat /sdcard/bootanimation.zip &gt; /persist/boot/bootanimation.zip&#x27;</span></span><br><span class="line"><span class="comment"># 锁屏</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;busybox cat /data/local/tmp/android.policy.jar.orig &gt; /system/framework/android.policy.jar&#x27;</span></span><br><span class="line"><span class="comment"># 拨号界面</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;pm enable com.android.phone/.InCallScreen&#x27;</span></span><br><span class="line"><span class="comment"># ConsoleHome</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;pm enable com.fix.consolehome; busybox rm -f /system/app/ConsoleHomeL.apk&#x27;</span></span><br></pre></td></tr></table></figure>
 <hr />
-<h2 id="风险与注意事项">12. 风险与注意事项</h2>
+<h2 id="风险与注意事项">11. 风险与注意事项</h2>
 <ol type="1">
 <li><strong>系统应用签名强制校验</strong>：不能直接用新密钥覆盖同名系统
 APK，否则包会被删除、数据清空；</li>
@@ -906,7 +780,7 @@ SIM，影响可忽略）；</li>
 </div>
 
           <div class="post-tags">
-              <a href="/tags/Android-ZTE-Grand-S-%E5%BC%80%E6%9C%BA%E7%94%BB%E9%9D%A2-splash-bootanimation-bootlogd-framework-%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B-Android-4-1-%E9%94%81%E5%B1%8F-Keyguard-WiFi-WCNSS-smali-%E6%A8%AA%E5%B1%8F-%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/" rel="tag"><i class="fa fa-tag"></i> Android, ZTE Grand S, 开机画面, splash, bootanimation, bootlogd, framework, 逆向工程, Android 4.1, 锁屏, Keyguard, WiFi, WCNSS, smali, 横屏, 折腾记录</a>
+              <a href="/tags/Android-ZTE-Grand-S-%E5%BC%80%E6%9C%BA%E7%94%BB%E9%9D%A2-splash-bootanimation-bootlogd-framework-%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B-Android-4-1-%E9%94%81%E5%B1%8F-Keyguard-smali-%E6%A8%AA%E5%B1%8F-%E6%8A%98%E8%85%BE%E8%AE%B0%E5%BD%95/" rel="tag"><i class="fa fa-tag"></i> Android, ZTE Grand S, 开机画面, splash, bootanimation, bootlogd, framework, 逆向工程, Android 4.1, 锁屏, Keyguard, smali, 横屏, 折腾记录</a>
           </div>
 
         

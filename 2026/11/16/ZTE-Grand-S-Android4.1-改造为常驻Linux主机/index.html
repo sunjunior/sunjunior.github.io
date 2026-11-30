@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-grand-s/consolehome-main.png">
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-grand-s/consolehome-wifi.png">
 <meta property="article:published_time" content="2026-11-16T11:30:00.000Z">
-<meta property="article:modified_time" content="2026-11-17T12:05:00.000Z">
+<meta property="article:modified_time" content="2026-11-30T01:10:00.000Z">
 <meta property="article:author" content="sunjunior">
 <meta property="article:tag" content="Android, ZTE Grand S, 折腾记录, sshd, ADB, Tailscale, ConsoleHome, 系统精简, 低功耗, 常驻主机, Arch Linux, chroot">
 <meta name="twitter:card" content="summary">
@@ -192,7 +192,8 @@ chroot（已实现）</span></a></li></ol></li><li class="nav-item nav-level-3">
 对开机&#x2F;系统的影响（结论：不影响开机）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E8%BF%81%E7%A7%BB%E6%AD%A5%E9%AA%A4%E5%B7%B2%E6%89%A7%E8%A1%8C"><span class="nav-text">5.22.3 迁移步骤（已执行）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%AE%9E%E6%96%BD%E8%AE%B0%E5%BD%95"><span class="nav-text">5.22.4 实施记录</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E6%A0%B9%E5%9B%A0ext4check.sh-%E5%BC%80%E6%9C%BA%E6%8A%8A-p26-%E6%A0%BC%E5%BC%8F%E5%8C%96%E5%9B%9E-fat32%E5%B7%B2%E8%A7%A3%E5%86%B3"><span class="nav-text">5.22.5
 关键根因：ext4check.sh 开机把 p26 格式化回 FAT32（已解决）</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E5%A4%8D-node.js-%E7%9A%84-libcrypto.so.4-%E7%BC%BA%E5%A4%B1"><span class="nav-text">5.22.6 修复 node.js 的
 libcrypto.so.4 缺失</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E5%A4%8D-chroot-shell.sh-%E9%87%8D%E5%A4%8D-bind-%E6%8C%82%E8%BD%BD%E4%B8%8E-df-%E4%B8%8D%E6%98%BE%E7%A4%BA%E6%A0%B9%E5%88%86%E5%8C%BA"><span class="nav-text">5.22.7
-修复 chroot-shell.sh 重复 bind 挂载与 df 不显示根分区</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B8%A9%E5%9D%91%E6%B8%85%E5%8D%95%E7%8E%B0%E8%B1%A1-%E6%A0%B9%E5%9B%A0-%E5%A4%84%E7%90%86"><span class="nav-text">6. 踩坑清单（现象 → 根因 → 处理）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%A7%E8%83%BD%E5%AE%9E%E6%B5%8B"><span class="nav-text">7. 性能实测</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cpu-%E8%B0%83%E9%A2%91%E6%9C%BA%E5%88%B6%E4%B8%8E%E9%94%81%E9%A2%91%E5%AE%9E%E9%AA%8C2026-11-17"><span class="nav-text">7.1 CPU
+修复 chroot-shell.sh 重复 bind 挂载与 df 不显示根分区</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#wifi-%E7%86%84%E5%B1%8F%E6%96%AD%E8%81%94%E6%A0%B9%E5%9B%A0%E5%88%86%E6%9E%90%E4%B8%8E%E4%BF%AE%E5%A4%8D"><span class="nav-text">5.23 WiFi
+熄屏断联：根因分析与修复</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%8E%B0%E8%B1%A1"><span class="nav-text">5.23.1 现象</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8E%92%E6%9F%A5%E8%BF%87%E7%A8%8B"><span class="nav-text">5.23.2 排查过程</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%B9%E5%9B%A0"><span class="nav-text">5.23.3 根因</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E5%A4%8D"><span class="nav-text">5.23.4 修复</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E7%BB%93%E6%9E%9C"><span class="nav-text">5.23.5 验证结果</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A"><span class="nav-text">5.23.6 回滚</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">5.23.7 注意事项</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B8%A9%E5%9D%91%E6%B8%85%E5%8D%95%E7%8E%B0%E8%B1%A1-%E6%A0%B9%E5%9B%A0-%E5%A4%84%E7%90%86"><span class="nav-text">6. 踩坑清单（现象 → 根因 → 处理）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%A7%E8%83%BD%E5%AE%9E%E6%B5%8B"><span class="nav-text">7. 性能实测</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cpu-%E8%B0%83%E9%A2%91%E6%9C%BA%E5%88%B6%E4%B8%8E%E9%94%81%E9%A2%91%E5%AE%9E%E9%AA%8C2026-11-17"><span class="nav-text">7.1 CPU
 调频机制与锁频实验（2026-11-17）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E6%98%BE%E7%A4%BA%E4%B8%8E%E9%A1%B5%E7%BC%93%E5%AD%982026-11-17"><span class="nav-text">7.2
 内存显示与页缓存（2026-11-17）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%9C%E4%B8%BA-mini-linux-%E4%B8%BB%E6%9C%BA%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7"><span class="nav-text">8. 作为 mini Linux
 主机的可行性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%81%9A"><span class="nav-text">8.1 能做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E8%83%BD%E5%81%9A"><span class="nav-text">8.2 不能做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E8%A6%81%E7%82%B9"><span class="nav-text">8.3 部署要点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%90%E7%BB%B4%E6%89%8B%E5%86%8C"><span class="nav-text">9. 运维手册</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E8%BF%9E%E6%8E%A5"><span class="nav-text">9.1 日常连接</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8A%B6%E6%80%81%E6%A3%80%E6%9F%A5"><span class="nav-text">9.2 状态检查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%B9-ssh-%E5%8F%A3%E4%BB%A4"><span class="nav-text">9.3 改 SSH 口令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%81%A2%E5%A4%8D%E8%A2%AB%E5%81%9C%E7%94%A8%E7%9A%84%E5%8C%85"><span class="nav-text">9.4 恢复被停用的包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A%E5%88%B0%E5%8E%9F%E6%A1%8C%E9%9D%A2"><span class="nav-text">9.5 回滚到原桌面</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%BB%91%E5%B1%8F%E6%98%AF%E5%90%A6%E6%AD%A3%E5%B8%B8"><span class="nav-text">9.6 黑屏是否正常</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C"><span class="nav-text">10. 安全边界</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="nav-text">11. 遗留问题与下一步</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-a%E9%83%A8%E7%BD%B2%E6%B8%85%E5%8D%95"><span class="nav-text">附录 A：部署清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95-1"><span class="nav-text">附录 B：验证记录</span></a></li></ol></div>
@@ -298,7 +299,7 @@ libcrypto.so.4 缺失</span></a></li><li class="nav-item nav-level-4"><a class="
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-11-17 20:05:00" itemprop="dateModified" datetime="2026-11-17T20:05:00+08:00">2026-11-17</time>
+      <time title="修改时间：2026-11-30 09:10:00" itemprop="dateModified" datetime="2026-11-30T09:10:00+08:00">2026-11-30</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -408,6 +409,8 @@ sdcard 现状（2026-11-15）</a></li>
 Arch Linux ARM（armv7）chroot 环境（2026-11-16）</a></li>
 <li><a href="#sdcard-从-fat32-迁移到-ext4整分区直接用2026-11-17">5.22
 sdcard 从 FAT32 迁移到 ext4（整分区直接用，2026-11-17）</a></li>
+<li><a href="#wifi-熄屏断联根因分析与修复">5.23 WiFi
+熄屏断联：根因分析与修复</a></li>
 </ul></li>
 <li><a href="#踩坑清单现象-根因-处理">6. 踩坑清单（现象 → 根因 →
 处理）</a></li>
@@ -3596,6 +3599,127 @@ adb push<br />
 <code>/dev/block/mmcblk0p26  11185516 3129704 8055812 28% /</code>；</li>
 <li>临时查看可用 <code>df -h /</code>。</li>
 </ul>
+<h3 id="wifi-熄屏断联根因分析与修复">5.23 WiFi
+熄屏断联：根因分析与修复</h3>
+<h4 id="现象">5.23.1 现象</h4>
+<ul>
+<li>熄屏一段时间后，手机 <strong>ping 不通、ADB/sshd
+断开</strong>；</li>
+<li>按电源键唤醒后立即恢复，表现为“WiFi 还关联着，但不响应
+ARP/ping”；</li>
+<li>曾出现熄屏 6 小时后完全离线：13:31 熄屏，直到 19:36
+唤醒才恢复。</li>
+</ul>
+<h4 id="排查过程">5.23.2 排查过程</h4>
+<ol type="1">
+<li>确认系统层：<code>wifi_sleep_policy=2</code>（Never
+sleep），理论上熄屏保持 WiFi；</li>
+<li>关闭 WCNSS
+芯片省电（<code>gEnableImps/gEnableBmps/gEnableSuspend=0</code>）后，<br />
+短时（约 5 分钟）熄屏测试可以保持在线；</li>
+<li>但<strong>重启后又会掉线</strong>。检查发现
+<code>/data/misc/wifi/WCNSS_qcom_cfg.ini</code><br />
+的 mtime 等于开机时间，且 md5 与 <code>/persist</code> 完全一致 →
+每次开机被覆盖；</li>
+<li>在 <code>/init.target.rc</code> 找到覆盖逻辑（第 191 行）：</li>
+</ol>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">copy /persist/WCNSS_qcom_cfg.ini /data/misc/wifi/WCNSS_qcom_cfg.ini</span><br></pre></td></tr></table></figure>
+<ol start="5" type="1">
+<li><code>dmesg</code> 抓到关键证据：</li>
+</ol>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">early_suspend: calling hdd_suspend_wlan [wlan]   ← 熄屏时 WLAN 主机驱动被挂起</span><br><span class="line">late_resume: calling hdd_resume_wlan [wlan]      ← 唤醒后才恢复</span><br></pre></td></tr></table></figure>
+<ol start="6" type="1">
+<li>此时唤醒锁 <code>aurora_wifi</code>
+仍然持有，但驱动依旧被挂起：<br />
+<strong>唤醒锁只能阻止 CPU 深睡，挡不住内核 <code>early_suspend</code>
+对 WLAN 驱动的挂起</strong>。</li>
+</ol>
+<h4 id="根因">5.23.3 根因</h4>
+<ul>
+<li><code>/persist/WCNSS_qcom_cfg.ini</code>（源头）仍是原厂值：</li>
+</ul>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">gEnableImps</span>=<span class="number">1</span>      <span class="comment"># IMPS 空闲省电</span></span><br><span class="line"><span class="attr">gEnableBmps</span>=<span class="number">1</span>      <span class="comment"># BMPS 省电</span></span><br><span class="line"><span class="attr">gEnableSuspend</span>=<span class="number">3</span>   <span class="comment"># 允许 suspend / 深度睡眠</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>每次开机 init 把 <code>/persist</code> 的这份配置复制到
+<code>/data</code>，覆盖掉我们改过的<br />
+<code>0/0/0</code>；</li>
+<li><code>gEnableSuspend=3</code> 使熄屏时 <code>early_suspend</code>
+调用 <code>hdd_suspend_wlan</code> 挂起 WLAN<br />
+驱动，手机不再响应 ping/ADB，直到唤醒触发
+<code>hdd_resume_wlan</code>。</li>
+</ul>
+<h4 id="修复">5.23.4 修复</h4>
+<p><strong>关键：改源头 <code>/persist</code>，而不是只改
+<code>/data</code>。</strong></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1) 修改 /persist/WCNSS_qcom_cfg.ini</span></span><br><span class="line"><span class="comment">#    通过原 inode 写回，保持 owner/mode</span></span><br><span class="line">busybox sed -e <span class="string">&#x27;s/^gEnableImps=1/gEnableImps=0/&#x27;</span> \</span><br><span class="line">             -e <span class="string">&#x27;s/^gEnableBmps=1/gEnableBmps=0/&#x27;</span> \</span><br><span class="line">             -e <span class="string">&#x27;s/^gEnableSuspend=3/gEnableSuspend=0/&#x27;</span> \</span><br><span class="line">             /persist/WCNSS_qcom_cfg.ini &gt; /data/local/tmp/wcnss_new.ini</span><br><span class="line">busybox <span class="built_in">cat</span> /data/local/tmp/wcnss_new.ini &gt; /persist/WCNSS_qcom_cfg.ini</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) 当前这次的 /data 也同步（下次开机会自动从 /persist 拷贝）</span></span><br><span class="line">busybox <span class="built_in">cat</span> /data/local/tmp/wcnss_new.ini &gt; /data/misc/wifi/WCNSS_qcom_cfg.ini</span><br></pre></td></tr></table></figure>
+<p>修复后配置：</p>
+<figure class="highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">gEnableImps</span>=<span class="number">0</span></span><br><span class="line"><span class="attr">gEnableBmps</span>=<span class="number">0</span></span><br><span class="line"><span class="attr">gEnableSuspend</span>=<span class="number">0</span></span><br></pre></td></tr></table></figure>
+<p>补充说明：</p>
+<ul>
+<li><code>/system/etc/firmware/wlan/prima/WCNSS_qcom_cfg.ini</code>
+实际是指向<br />
+<code>/persist/WCNSS_qcom_cfg.ini</code>
+的<strong>软链</strong>，改源头后自动生效；</li>
+<li>保留开机唤醒锁
+<code>aurora_wifi</code>（<code>/system/etc/install-recovery.sh</code>）作为辅助；</li>
+<li>修复脚本归档在
+<code>reuse-20261129/wifi/fix_wcnss_persist.sh</code>。</li>
+</ul>
+<h4 id="验证结果">5.23.5 验证结果</h4>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>熄屏测试</td>
+<td>6 分 36 秒（20:02–20:08）</td>
+</tr>
+<tr>
+<td>Ping</td>
+<td><strong>72/72 通，0 丢失</strong></td>
+</tr>
+<tr>
+<td>本次开机 <code>hdd_suspend_wlan</code></td>
+<td><strong>0 次</strong></td>
+</tr>
+<tr>
+<td><code>/persist</code> 配置</td>
+<td>0 / 0 / 0</td>
+</tr>
+<tr>
+<td><code>/data</code> 配置</td>
+<td>0 / 0 / 0，mtime = 开机时间（说明拷贝的是修好的源头）</td>
+</tr>
+<tr>
+<td>唤醒锁</td>
+<td><code>aurora_wifi</code> 持有</td>
+</tr>
+<tr>
+<td>重启后</td>
+<td>配置保持 0/0/0，不再被还原</td>
+</tr>
+</tbody>
+</table>
+<p>结论：<strong>重启后配置不会被覆盖，熄屏后 WiFi
+保持在线。</strong></p>
+<h4 id="回滚">5.23.6 回滚</h4>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 恢复原厂省电配置（备份在 /data/misc/wifi/WCNSS_qcom_cfg.ini.bak-aurora）</span></span><br><span class="line">adb shell su -c <span class="string">&#x27;busybox cat /data/misc/wifi/WCNSS_qcom_cfg.ini.bak-aurora &gt; /persist/WCNSS_qcom_cfg.ini&#x27;</span></span><br><span class="line">adb reboot</span><br></pre></td></tr></table></figure>
+<p>注意：只改 <code>/data</code> 的回滚会在下次开机被
+<code>/persist</code> 覆盖，必须改 <code>/persist</code>。</p>
+<h4 id="注意事项">5.23.7 注意事项</h4>
+<ul>
+<li>关闭 WCNSS
+省电后<strong>耗电会增加</strong>；本机长期插电使用，影响可接受；</li>
+<li>如果日后仍偶发掉线（例如路由器空闲踢线），可在开机脚本里加轻量
+keepalive<br />
+（定时 ping 网关），但当前 6 分钟熄屏测试与 0
+次驱动挂起已证明根因已消除。</li>
+</ul>
+<hr />
 <hr />
 <h2 id="踩坑清单现象-根因-处理">6. 踩坑清单（现象 → 根因 → 处理）</h2>
 <table>
