@@ -397,8 +397,8 @@ MB；</li>
 </ol>
 <h3 id="写入-回滚">2.4 写入 / 回滚</h3>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb push splash_arch_v2.img /data/local/tmp/</span><br><span class="line">adb shell su -c <span class="string">&#x27;busybox dd if=/data/local/tmp/splash_arch_v2.img of=/dev/block/mmcblk0p24 bs=4096; sync&#x27;</span></span><br></pre></td></tr></table></figure>
-<p>回滚：原始镜像在 <code>backup/phone-20261129/splash.img</code> 与设备
-<code>/data/local/tmp/bk/splash.img</code>。</p>
+<p>回滚：原始镜像为交付件 <code>splash.img</code>（设备内备份
+<code>/data/local/tmp/bk/splash.img</code>）。</p>
 <hr />
 <h2 id="去掉-zte-开机动画">3. 去掉 ZTE 开机动画</h2>
 <ul>
@@ -634,13 +634,11 @@ alt="ConsoleHome 开机直接以横屏显示" />
 </figure>
 <h3 id="文件与回滚">8.5 文件与回滚</h3>
 <ul>
+<li>补丁 jar：<code>services_patched2.jar</code>（交付件）</li>
 <li>补丁
-jar：<code>reuse-20261129/framework/services_patched2.jar</code></li>
-<li>补丁
-smali：<code>reuse-20261129/framework/WindowManagerService.patched.smali</code></li>
+smali：<code>WindowManagerService.patched.smali</code>（交付件）</li>
 <li>原始 jar：设备 <code>/data/local/tmp/services.jar.orig</code></li>
-<li>新
-bootlogd：<code>reuse-20261129/boot-console/bootlogd</code>（覆盖+交还逻辑）</li>
+<li>新 bootlogd：<code>bootlogd</code>（交付件，含覆盖+交还逻辑）</li>
 </ul>
 <p>回滚：</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">adb shell su -c <span class="string">&#x27;/system/bin/mount -o rw,remount /system;</span></span><br><span class="line"><span class="string">  busybox cat /data/local/tmp/services.jar.orig &gt; /system/framework/services.jar;</span></span><br><span class="line"><span class="string">  busybox chmod 644 /system/framework/services.jar; sync&#x27;</span></span><br><span class="line">adb reboot</span><br></pre></td></tr></table></figure>
@@ -687,7 +685,7 @@ bootlogd：<code>reuse-20261129/boot-console/bootlogd</code>（覆盖+交还逻�
 <hr />
 <h2 id="文件与回滚-1">10. 文件与回滚</h2>
 <h3 id="归档目录">10.1 归档目录</h3>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">D:\AndroidDev\work\zte-grand-s\reuse-20261129\</span><br><span class="line">├─ consolehome\   ConsoleHome 改包名/重签（含 consolehome.jks）</span><br><span class="line">├─ boot-console\  bootlogd 源码/二进制/字体/黑动画/开机钩子</span><br><span class="line">├─ splash\        Arch splash 生成脚本、镜像、效果图</span><br><span class="line">├─ framework\     policy.jar 补丁（锁屏）、原始 jar、补丁 smali</span><br><span class="line">├─ tools\         fbinfo / fbhash 调试工具</span><br><span class="line">└─ README.md      详细命令与说明</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">交付件</span><br><span class="line">├─ consolehome/   ConsoleHome 改包名/重签产物（含 consolehome.jks）</span><br><span class="line">├─ boot-console/  bootlogd 源码/二进制/字体/黑动画/开机钩子</span><br><span class="line">├─ splash/        Arch splash 生成脚本、镜像、效果图</span><br><span class="line">├─ framework/     policy.jar 补丁（锁屏）、原始 jar、补丁 smali</span><br><span class="line">├─ tools/         fbinfo / fbhash 调试工具</span><br><span class="line">└─ README.md      详细命令与说明</span><br></pre></td></tr></table></figure>
 <h3 id="关键备份">10.2 关键备份</h3>
 <table>
 <colgroup>
@@ -697,39 +695,37 @@ bootlogd：<code>reuse-20261129/boot-console/bootlogd</code>（覆盖+交还逻�
 <thead>
 <tr>
 <th>文件</th>
-<th>位置</th>
+<th>备份位置</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>boot 分区镜像</td>
-<td><code>backup/phone-20261129/boot.img</code></td>
+<td><code>boot.img</code>（交付件，全量备份）</td>
 </tr>
 <tr>
 <td>splash 原始镜像</td>
-<td><code>backup/phone-20261129/splash.img</code>、设备
-<code>/data/local/tmp/bk/splash.img</code></td>
+<td><code>/data/local/tmp/bk/splash.img</code>（设备）</td>
 </tr>
 <tr>
 <td>原 bootanimation.zip</td>
-<td><code>backup/phone-20261129/bootanimation.zip</code></td>
+<td><code>bootanimation.zip</code>（交付件）</td>
 </tr>
 <tr>
 <td>原 install-recovery.sh</td>
-<td><code>backup/phone-20261129/install-recovery.sh</code></td>
+<td><code>install-recovery.sh</code>（交付件）</td>
 </tr>
 <tr>
 <td>原 android.policy.jar</td>
-<td><code>reuse-20261129/framework/android.policy.jar.orig</code>、设备
-<code>/data/local/tmp/android.policy.jar.orig</code></td>
+<td><code>/data/local/tmp/android.policy.jar.orig</code>（设备）</td>
 </tr>
 <tr>
 <td>原 services.jar</td>
-<td>设备 <code>/data/local/tmp/services.jar.orig</code></td>
+<td><code>/data/local/tmp/services.jar.orig</code>（设备）</td>
 </tr>
 <tr>
 <td>原 ConsoleHome.apk</td>
-<td><code>reuse-20261129/consolehome/ConsoleHome.apk.orig</code></td>
+<td><code>ConsoleHome.apk.orig</code>（交付件）</td>
 </tr>
 </tbody>
 </table>
