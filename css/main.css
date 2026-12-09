@@ -1395,7 +1395,7 @@ pre code {
     transition: all 0.2s ease-in-out;
   }
   .links-of-author a::before {
-    background: #34fc90;
+    background: #ff0444;
     display: inline-block;
     margin-right: 3px;
     transform: translateY(-2px);
@@ -3185,6 +3185,11 @@ header.header {
   .post-body .hljs-doctag {
     color: #ff7b72 !important;
   }
+}
+.post-body,
+.post-body td,
+.post-body th {
+  font-family: "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", "Helvetica Neue", "Helvetica", "Microsoft YaHei", "WenQuanYi Micro Hei", Arial, sans-serif;
 }
 @keyframes rocket-flame-jump {
   from {
