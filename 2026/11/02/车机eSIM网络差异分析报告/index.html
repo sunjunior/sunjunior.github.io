@@ -20,12 +20,12 @@
 
 <script class="next-config" data-name="main" type="application/json">{"hostname":"sunjunior.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":true,"version":"8.29.0","exturl":false,"sidebar":{"position":"left","width_expanded":340,"width_dual_column":280,"display":"post","padding":18,"offset":12,"b2t":true,"scrollpercent":true},"hljswrap":true,"codeblock":{"theme":{"light":"github","dark":"a11y-dark"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":"mac"},"fold":{"enable":false,"height":500},"language":true},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"top_n_per_article":1,"unescape":false,"preload":false,"trigger":"auto"}}</script><script src="/js/config.js" defer></script>
 
-    <meta name="description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：本文由《车机 eSIM 网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM 网络差异分析与喜马拉雅修复方案》（v6">
+    <meta name="description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：按”阶段目标 → 问题 → 闭环”重新组织。所有结论以 2026-11-03 的实测为准；第二层 CDN 的 2026-12-01 复测">
 <meta property="og:type" content="article">
 <meta property="og:title" content="车机 eSIM 网络差异分析与喜马拉雅修复（完整版）">
 <meta property="og:url" content="https://sunjunior.github.io/2026/11/02/%E8%BD%A6%E6%9C%BAeSIM%E7%BD%91%E7%BB%9C%E5%B7%AE%E5%BC%82%E5%88%86%E6%9E%90%E6%8A%A5%E5%91%8A/index.html">
 <meta property="og:site_name" content="sunjunior的个人技术博客">
-<meta property="og:description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：本文由《车机 eSIM 网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM 网络差异分析与喜马拉雅修复方案》（v6">
+<meta property="og:description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：按”阶段目标 → 问题 → 闭环”重新组织。所有结论以 2026-11-03 的实测为准；第二层 CDN 的 2026-12-01 复测">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02T01:30:00.000Z">
 <meta property="article:modified_time" content="2026-12-09T01:30:00.000Z">
@@ -160,8 +160,8 @@
       <div class="sidebar-panel-container">
         <!--noindex-->
         <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E5%BD%95"><span class="nav-text">目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AE%BA%E9%80%9F%E8%A7%88%E5%85%88%E8%AF%BB%E8%BF%99%E6%AE%B5%E5%9D%87%E4%B8%BA-2026-11-03-%E6%9C%80%E7%BB%88%E5%AE%9A%E8%AE%BA"><span class="nav-text">0.
-结论速览（先读这段，均为 2026-11-03 最终定论）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">1. 背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E6%A0%87"><span class="nav-text">2. 目标</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BD%AF%E7%A1%AC%E4%BB%B6%E7%8E%AF%E5%A2%83"><span class="nav-text">3. 软硬件环境</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BD%A6%E6%9C%BA%E4%BF%A1%E6%81%AF"><span class="nav-text">3.1 车机信息</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E4%B8%8E%E7%AD%96%E7%95%A5%E8%B7%AF%E7%94%B1"><span class="nav-text">3.2 网络拓扑与策略路由</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ipv6-%E7%8E%B0%E7%8A%B6%E4%BB%85%E4%BD%9C%E4%B8%BA%E8%83%8C%E6%99%AF%E6%9C%80%E7%BB%88%E7%BB%93%E8%AE%BA%E8%A7%81%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%B8%8E%E6%92%AD%E6%94%BE%E5%A4%B1%E8%B4%A5%E6%97%A0%E5%85%B3"><span class="nav-text">3.3 IPv6
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E5%BD%95"><span class="nav-text">目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%BB%93%E8%AE%BA%E9%80%9F%E8%A7%88%E5%85%88%E8%AF%BB%E8%BF%99%E6%AE%B5%E5%90%AB%E6%88%AA%E8%87%B3-2026-12-09-%E7%9A%84%E6%9C%80%E6%96%B0%E7%BB%93%E8%AE%BA"><span class="nav-text">0.
+结论速览（先读这段，含截至 2026-12-09 的最新结论）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%83%8C%E6%99%AF"><span class="nav-text">1. 背景</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%AE%E6%A0%87"><span class="nav-text">2. 目标</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BD%AF%E7%A1%AC%E4%BB%B6%E7%8E%AF%E5%A2%83"><span class="nav-text">3. 软硬件环境</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BD%A6%E6%9C%BA%E4%BF%A1%E6%81%AF"><span class="nav-text">3.1 车机信息</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%BD%91%E7%BB%9C%E6%8B%93%E6%89%91%E4%B8%8E%E7%AD%96%E7%95%A5%E8%B7%AF%E7%94%B1"><span class="nav-text">3.2 网络拓扑与策略路由</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ipv6-%E7%8E%B0%E7%8A%B6%E4%BB%85%E4%BD%9C%E4%B8%BA%E8%83%8C%E6%99%AF%E6%9C%80%E7%BB%88%E7%BB%93%E8%AE%BA%E8%A7%81%E9%98%B6%E6%AE%B5%E4%BA%8C%E4%B8%8E%E6%92%AD%E6%94%BE%E5%A4%B1%E8%B4%A5%E6%97%A0%E5%85%B3"><span class="nav-text">3.3 IPv6
 现状（仅作为背景；最终结论见阶段二：与播放失败无关）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AE%BF%E9%97%AE%E6%96%B9%E5%BC%8F"><span class="nav-text">3.4 访问方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BD%A6%E6%9C%BA%E4%B8%8A%E7%9A%84%E5%B7%A5%E5%85%B7%E4%B8%8E%E7%BC%BA%E6%89%8B"><span class="nav-text">3.5 车机上的工具与”缺手”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5%E6%8B%86%E8%A7%A3%E6%AF%8F%E4%B8%AA%E9%98%B6%E6%AE%B5%E7%9A%84%E7%A0%B4%E8%A7%A3%E7%9B%AE%E6%A0%87%E6%96%B9%E6%A1%88%E4%B8%8E%E7%BB%93%E6%9E%9C"><span class="nav-text">4.
 阶段拆解：每个阶段的破解目标、方案与结果</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5%E4%B8%8010-23-10-24%E6%96%B9%E6%B3%95%E5%AD%A6%E5%BB%BA%E7%AB%8B%E4%B8%8E%E8%85%BE%E8%AE%AF%E7%B3%BB-dns-%E5%AE%9A%E8%AE%BA"><span class="nav-text">阶段一（10-23 ~
 10-24）：方法学建立与腾讯系 DNS 定论</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%98%B6%E6%AE%B5%E4%BA%8C10-24-%E6%99%9A-10-27usb-%E6%9C%89%E7%BA%BF%E5%A4%8D%E6%B5%8B%E6%8E%92%E9%99%A4-ipv6%E7%A1%AE%E8%AE%A4%E4%BC%AA%E9%80%A0-rst"><span class="nav-text">阶段二（10-24
@@ -256,7 +256,7 @@ CDN 自动修复 watcher（2026-12-09 最终版）</span></a></li></ol></li><li 
 
     <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
       <meta itemprop="name" content="车机 eSIM 网络差异分析与喜马拉雅修复（完整版） | sunjunior的个人技术博客">
-      <meta itemprop="description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：本文由《车机 eSIM 网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM 网络差异分析与喜马拉雅修复方案》（v6...">
+      <meta itemprop="description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：按”阶段目标 → 问题 → 闭环”重新组织。所有结论以 2026-11-03 的实测为准；第二层 CDN 的 2026-12-01 复测...">
     </span>
       <header class="post-header">
         <h1 class="post-title" itemprop="name headline">
@@ -300,7 +300,7 @@ CDN 自动修复 watcher（2026-12-09 最终版）</span></a></li></ol></li><li 
     </span>
 </div>
 
-            <div class="post-description">本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 / Android 6.0，ro.fota.device=ONSTAR_LITE_K215，OEM shinco） 来源说明：本文由《车机 eSIM 网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM 网络差异分析与喜马拉雅修复方案》（v6...</div>
+            <div class="post-description">本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 / Android 6.0，ro.fota.device=ONSTAR_LITE_K215，OEM shinco） 来源说明：按”阶段目标 → 问题 → 闭环”重新组织。所有结论以 2026-11-03 的实测为准；第二层 CDN 的 2026-12-01 复测...</div>
         </div>
       </header>
 
@@ -311,12 +311,9 @@ CDN 自动修复 watcher（2026-12-09 最终版）</span></a></li></ol></li><li 
 <p><strong>本文档是独立自包含的</strong>：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。<br />
 <strong>对象</strong>：别克英朗车机（AC8317 / Android
 6.0，<code>ro.fota.device=ONSTAR_LITE_K215</code>，OEM shinco）<br />
-<strong>来源说明</strong>：本文由《车机 eSIM
-网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM
-网络差异分析与喜马拉雅修复方案》（v6 → v7，2026-11-03
-合并重写），按”阶段目标 → 问题 → 闭环”重新组织。<strong>所有结论以
-2026-11-03 的实测为准</strong>；第二层 CDN 的 2026-12-01
-复测、2026-12-09 的 hook 自愈见阶段六、§7 与附录
+<strong>来源说明</strong>：按”阶段目标 → 问题 →
+闭环”重新组织。<strong>所有结论以 2026-11-03 的实测为准</strong>；第二层
+CDN 的 2026-12-01 复测、2026-12-09 的 hook 自愈见阶段六、§7 与附录
 A.11。各阶段旧结论只在所属阶段内保留，冲突处以”最终定论”与附录 B
 变更记录为准。相对 v6
 新增：网易云第二轮（补丁版验证、<code>libpoison.so</code>
@@ -330,8 +327,8 @@ href="/2026/10/18/AC8317车机系统分析总文档/">AC8317
 <hr />
 <h2 id="目录">目录</h2>
 <ul>
-<li><a href="#0-结论速览先读这段均为-2026-11-03-最终定论">0.
-结论速览（先读这段，均为 2026-11-03 最终定论）</a></li>
+<li><a href="#0-结论速览先读这段含截至-2026-12-09-的最新结论">0.
+结论速览（先读这段，含截至 2026-12-09 的最新结论）</a></li>
 <li><a href="#1-背景">1. 背景</a></li>
 <li><a href="#2-目标">2. 目标</a></li>
 <li><a href="#3-软硬件环境">3. 软硬件环境</a></li>
@@ -365,8 +362,8 @@ href="#阶段六11-02--11-03网易云第二轮补丁验证防篡改逆向与开�
 <li><a href="#附录-b变更记录">附录 B：变更记录</a></li>
 </ul>
 <hr />
-<h2 id="结论速览先读这段均为-2026-11-03-最终定论">0.
-结论速览（先读这段，均为 2026-11-03 最终定论）</h2>
+<h2 id="结论速览先读这段含截至-2026-12-09-的最新结论">0.
+结论速览（先读这段，含截至 2026-12-09 的最新结论）</h2>
 <blockquote>
 <p>2026-12-01 更新：第 5 条（第二层 CDN）已从“未解决”改为“自动 DNAT
 绕行已落地”；其余结论仍以 2026-11-03 实测为准。</p>
