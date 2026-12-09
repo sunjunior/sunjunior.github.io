@@ -28,9 +28,9 @@
 <meta property="og:description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 来源说明：本文由《车机 eSIM 网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM 网络差异分析与喜马拉雅修复方案》（v6">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02T01:30:00.000Z">
-<meta property="article:modified_time" content="2026-11-03T02:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T01:30:00.000Z">
 <meta property="article:author" content="sunjunior">
-<meta property="article:tag" content="逆向工程, 车机, AC8317, eSIM, DNS, IPv6, 网络分析, Ximalaya, APK补丁, NetEase">
+<meta property="article:tag" content="逆向工程, 车机, AC8317, eSIM, DNS, IPv6, 网络分析, Ximalaya, APK补丁, NetEase, CDN, DNAT, TVPN">
 <meta name="twitter:card" content="summary">
 
 
@@ -173,9 +173,9 @@ isConnectNetwork，最终定论”明文 HTTP vs TLS”</span></a></li><li class
 播放链路取证脚本（esim_test.sh，可直接复用）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.2-%E7%BD%91%E7%BB%9C%E7%8A%B6%E6%80%81%E4%B8%8E%E6%8A%93%E5%8C%85%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5"><span class="nav-text">A.2 网络状态与抓包命令速查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.3-%E8%A7%A6%E5%8F%91%E6%92%AD%E6%94%BE%E5%9D%90%E6%A0%871024600"><span class="nav-text">A.3 触发播放坐标（1024×600）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.4-%E8%A1%A5%E4%B8%81%E9%AA%8C%E8%AF%81%E5%88%A4%E6%8D%AE%E4%B8%8E-20-%E7%A7%92%E5%BF%AB%E9%80%9F%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B"><span class="nav-text">A.4 补丁验证判据与 20
 秒快速验证流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.5-%E8%A1%A5%E4%B8%81%E7%9B%B8%E5%85%B3%E8%84%9A%E6%9C%AC%E4%B8%8E%E4%BA%A7%E7%89%A9"><span class="nav-text">A.5 补丁相关脚本与产物</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.6-%E7%BD%91%E6%98%93%E4%BA%91%E8%A1%A5%E4%B8%81%E8%A6%81%E7%82%B9%E9%98%B6%E6%AE%B5%E4%BA%94%E8%AE%BE%E8%AE%A1-%E9%98%B6%E6%AE%B5%E5%85%AD%E5%AE%9E%E6%B5%8B%E5%90%8E%E5%BC%83%E7%94%A8"><span class="nav-text">A.6
 网易云补丁要点（阶段五设计 → 阶段六实测后弃用）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.7-%E5%8E%9F%E5%A7%8B%E6%95%B0%E6%8D%AE%E5%AD%98%E6%A1%A3%E4%BD%8D%E7%BD%AE"><span class="nav-text">A.7 原始数据存档位置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.8-%E5%BC%80%E6%9C%BA%E8%87%AA%E5%8A%A8%E4%BF%AE%E5%A4%8D-eth0-%E9%92%A9%E5%AD%90%E5%B7%B2%E8%90%BD%E5%9C%B0%E5%85%B3%E9%94%AE%E9%85%8D%E7%BD%AE"><span class="nav-text">A.8 开机自动修复 eth0
-钩子（已落地，关键配置）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.9-eth0-%E5%B8%B8%E9%A9%BB%E7%9C%8B%E9%97%A8%E7%8B%97%E6%96%B9%E6%A1%88%E5%B7%B2%E5%AE%9A%E7%A8%BF%E6%9A%82%E4%B8%8D%E9%83%A8%E7%BD%B2"><span class="nav-text">A.9 eth0
-常驻看门狗（方案已定稿，暂不部署）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.10-%E7%BD%91%E6%98%93%E4%BA%91%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%8F%AF%E5%A4%8D%E7%94%A8%E6%B5%8B%E8%AF%95%E5%91%BD%E4%BB%A4%E9%98%B6%E6%AE%B5%E5%85%AD"><span class="nav-text">A.10
-网易云第二轮可复用测试命令（阶段六）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E5%8F%98%E6%9B%B4%E8%AE%B0%E5%BD%95"><span class="nav-text">附录 B：变更记录</span></a></li></ol></div>
+钩子（已落地，关键配置）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.9-eth0-%E5%B8%B8%E9%A9%BB%E7%9C%8B%E9%97%A8%E7%8B%97%E5%B7%B2%E9%83%A8%E7%BD%B2"><span class="nav-text">A.9 eth0 常驻看门狗（已部署）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.10-%E7%BD%91%E6%98%93%E4%BA%91%E7%AC%AC%E4%BA%8C%E8%BD%AE%E5%8F%AF%E5%A4%8D%E7%94%A8%E6%B5%8B%E8%AF%95%E5%91%BD%E4%BB%A4%E9%98%B6%E6%AE%B5%E5%85%AD"><span class="nav-text">A.10
+网易云第二轮可复用测试命令（阶段六）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#a.11-%E7%BD%91%E6%98%93%E4%BA%91-cdn-%E8%87%AA%E5%8A%A8%E4%BF%AE%E5%A4%8D-watcher2026-12-09-%E6%9C%80%E7%BB%88%E7%89%88"><span class="nav-text">A.11 网易云
+CDN 自动修复 watcher（2026-12-09 最终版）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E5%8F%98%E6%9B%B4%E8%AE%B0%E5%BD%95"><span class="nav-text">附录 B：变更记录</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -278,7 +278,7 @@ isConnectNetwork，最终定论”明文 HTTP vs TLS”</span></a></li><li class
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-11-03 10:00:00" itemprop="dateModified" datetime="2026-11-03T10:00:00+08:00">2026-11-03</time>
+      <time title="修改时间：2026-12-09 09:30:00" itemprop="dateModified" datetime="2026-12-09T09:30:00+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -314,10 +314,11 @@ isConnectNetwork，最终定论”明文 HTTP vs TLS”</span></a></li><li class
 <strong>来源说明</strong>：本文由《车机 eSIM
 网络差异分析报告》（2026-10-24~10-27）与《车机 eSIM
 网络差异分析与喜马拉雅修复方案》（v6 → v7，2026-11-03
-合并重写），按”阶段目标 → 问题 → 闭环”重新组织。<strong>所有结论均以
-2026-11-03
-的实测为准</strong>，各阶段旧结论只在所属阶段内保留，冲突处以”最终定论”与附录
-B 变更记录为准。相对 v6
+合并重写），按”阶段目标 → 问题 → 闭环”重新组织。<strong>所有结论以
+2026-11-03 的实测为准</strong>；第二层 CDN 的 2026-12-01
+复测、2026-12-09 的 hook 自愈见阶段六、§7 与附录
+A.11。各阶段旧结论只在所属阶段内保留，冲突处以”最终定论”与附录 B
+变更记录为准。相对 v6
 新增：网易云第二轮（补丁版验证、<code>libpoison.so</code>
 防篡改逆向、开机自动修复 eth0
 落地、第三方自启核查），并<strong>更正”／system
@@ -366,6 +367,13 @@ href="#阶段六11-02--11-03网易云第二轮补丁验证防篡改逆向与开�
 <hr />
 <h2 id="结论速览先读这段均为-2026-11-03-最终定论">0.
 结论速览（先读这段，均为 2026-11-03 最终定论）</h2>
+<blockquote>
+<p>2026-12-01 更新：第 5 条（第二层 CDN）已从“未解决”改为“自动 DNAT
+绕行已落地”；其余结论仍以 2026-11-03 实测为准。</p>
+<p>2026-12-09 更新：进一步发现 netd 会冲掉 nat OUTPUT 的 hook，已加
+<code>ensure_hook</code> 自愈；同时补 IP 池、开机窗口与 logcat 四
+tag。</p>
+</blockquote>
 <ol type="1">
 <li><strong>eSIM 链路上存在一台”网络深处的中间盒”，对特定 App
 流量做选择性过滤</strong>，过滤分三层：
@@ -399,11 +407,18 @@ DHCP 复触发超时后 framework 旧接口 <code>NetworkInfo</code> 卡死在
 补丁路线技术验证通过但<strong>不能完全修复</strong>（下载/升级/主题等路径仍判离线），且必须先绕过
 <code>libpoison.so</code> native
 防篡改，<strong>已回退原版</strong>。</li>
-<li><strong>网易云播放仍会偶发失败的是另一个独立问题（第二层）</strong>：部分江苏电信段
+<li><strong>网易云播放偶发失败是另一个独立问题（第二层）</strong>：部分江苏电信段
 CDN 节点对车机 eSIM 出口直接 <code>ECONNREFUSED</code>（PC
-连接正常），DNS ECS 调度按车机出口回江苏节点、换 DNS
-绕不开；<strong>未解决</strong>，可选 DNAT
-绕行（重启失效）或改用喜马拉雅 5.0.0。</li>
+连接正常）。<strong>这不是 DNS 污染</strong>：系统 DNS
+解析正常、返回的也是真实网易云节点；是节点在 TCP 层拒绝本车源
+IP。2026-12-01 已落地<strong>自动 DNAT
+watcher</strong>（<code>/data/local/tmp/netease_cdn_fix.sh</code>）：监听
+logcat，把被拒 IP 的 <code>:80</code> 连接改道到可达节点
+<code>157.255.34.33</code>，目标不可达时自动轮换；实测多首此前失败的歌恢复播放。仍属绕行方案，节点被“烧”后由
+watcher 换目标。2026-12-09 进一步定位到：netd 在网络事件后会重建 nat
+表，冲掉 <code>OUTPUT -j NECDN</code>，导致规则
+<code>0 references</code>；watcher 与 <code>eth0_watchdog</code> 已加入
+hook 自愈。</li>
 <li>早前这些结论<strong>均已被实验推翻或更正</strong>：IPv6 无路由、“仅
 WiFi”策略、DNS 解析失败是喜马拉雅主因、封禁按 IP
 仓库且换节点可持续，以及 <strong>“/system 分区只读、remount
@@ -1373,10 +1388,61 @@ NetworkInfo
 完全正常）、<strong>不是节点全挂</strong>（同批 IP PC 可连）；</li>
 <li>特征是<strong>江苏电信段部分 CDN 节点拒绝本车 eSIM
 出口</strong>；DNS 走 ECS：车机出口在江苏 → <code>114.114.114.114</code>
-回江苏节点，<strong>换 AliDNS 也一样绕不开</strong>；</li>
+回江苏节点，<strong>换 AliDNS 也一样绕不开</strong>（2026-12-01
+更正：不是 AliDNS 返回同样节点，而是车机到外部 DNS 的 UDP 53
+不可达，见下）；</li>
 <li>已验证临时绕行：<code>iptables -t nat</code> DNAT 到
-<code>157.255.34.3</code>（重启失效）。<strong>本问题未解决</strong>——它属于链路层过滤（与第
-4 节的 eth0 状态修复不同层，eth0 修好也救不了它）。</li>
+<code>157.255.34.3</code>（重启失效）。<strong>它属于链路层过滤</strong>（与第
+4 节的 eth0 状态修复不同层，eth0 修好也救不了它）；2026-12-01
+已把绕行做成常驻 watcher（见下）。</li>
+</ul>
+<p><strong>2026-12-01 复测与自动修复（已落地）</strong>：</p>
+<ul>
+<li><strong>不是 DNS 污染</strong>：<code>iot202.music.126.net</code>
+解析到
+<code>61.155.200.42 / 218.91.226.32 / 58.222.16.170</code>，三个都是真实江苏电信节点；车机
+eSIM 连这三个 IP 全部 <code>ECONNREFUSED</code>，而 PC 直连三个 IP 全部
+TCP OK。</li>
+<li><strong>同一主机在外省有可达节点</strong>：PC 侧 AliDNS DoH 返回
+<code>116.196.153.x / 27.221.14.x / 36.249.80.92 / 157.255.34.x</code>，从车机连
+<code>157.255.34.33:80</code> 可建立 TCP（HTTP 403
+是正常的根路径响应）。</li>
+<li><strong>换 DNS 失败的真实原因</strong>：车机到
+<code>223.5.5.5 / 1.1.1.1</code> 的 UDP 53 不可达，不是“AliDNS
+也返回江苏节点”，而是根本拿不到外省解析结果。</li>
+<li><strong>自动修复</strong>：<code>/data/local/tmp/netease_cdn_fix.sh</code>
+实时监听 <code>logcat -s System.err</code>（2026-12-07 已扩展为
+System.err + System.out + CloudMusicNativePlayer + PlayService），匹配
+<code>*.music.126.net/&lt;ip&gt;:80 ... ECONNREFUSED</code> 后逐 IP 加
+DNAT 到当前目标；每 60
+秒健康检查，目标不可达自动轮换（<code>157.255.34.33 → 157.255.34.3 → 14.204.35.86 → 116.196.153.243 → 27.221.14.200</code>）。</li>
+<li><strong>实测</strong>：<code>Straight To...Number One</code>（iot202）和《回马枪》（m701c）在规则加入后
+<code>Stream Open Done(0)</code>，正常播放；<code>回马枪</code> 的三节点
+<code>61.155.200.42 / 218.91.226.32 / 58.222.16.170</code> 全部
+<code>ECONNREFUSED</code>，DNAT 后立即恢复。</li>
+<li><strong>资源占用</strong>：约 4.6 MB RSS、CPU &lt; 0.1%；日志 32 KB
+轮转（2026-12-09 放宽到 1MB）、IP 表最多 200 条。</li>
+<li>细节、部署与回滚见 <strong>附录 A.11</strong>。</li>
+</ul>
+<p><strong>2026-12-09 复测：hook 被 netd 冲掉（最终元凶）</strong>：</p>
+<ul>
+<li><strong>现象</strong>：<code>NECDN</code> 链和 30
+条规则都在，target/pool 正常，但 <code>iptables -t nat -S OUTPUT</code>
+里没有
+<code>-j NECDN</code>，<code>Chain NECDN (0 references)</code>，所有规则计数
+0；App 仍然直连原始 IP，继续 <code>ECONNREFUSED</code>。</li>
+<li><strong>原因</strong>：Android netd 在网络事件（DHCP
+续约、网络切换、开机后网络稳定）后会重建 nat 表，冲掉手工插入的
+<code>OUTPUT -j NECDN</code>；watcher 之前只检查池/目标，不检查
+hook。</li>
+<li><strong>现场验证</strong>：<code>iptables -t nat -I OUTPUT 1 -j NECDN</code>
+后，<code>Chain NECDN (1 references)</code>，<code>1 packet</code> 命中
+<code>61.155.200.42 -&gt; 157.255.34.33</code>，<code>Player(30) Stream Open Done(0)</code>，播放立即恢复。</li>
+<li><strong>修复</strong>：<code>ensure_hook()</code>
+在启动、<code>reapply</code>、<code>add_rule</code>、主循环每 60
+秒检查并补回；<code>eth0_watchdog.sh</code> 每 60 秒兜底。删除 hook
+后触发一次失败，日志出现
+<code>WARN nat OUTPUT hook re-added</code>，hook 自动恢复。</li>
 </ul>
 <p><strong>4）开机自动修复 eth0（最终方案，已落地）</strong></p>
 <ul>
@@ -1625,9 +1691,18 @@ NimReceiver 即一例）</td>
 <td>P23</td>
 <td>网易云 CDN 第二层拒绝</td>
 <td>部分江苏电信段 CDN 节点对车机 eSIM 出口
-<code>ECONNREFUSED</code>（PC 正常）；ECS 调度按出口回本省节点，换 DNS
-绕不开</td>
-<td>六</td>
+<code>ECONNREFUSED</code>（PC 正常）；<strong>不是 DNS
+污染</strong>，是节点拒绝本车源 IP；2026-12-01 已用 DNAT watcher
+自动绕行；2026-12-09 补 hook 自愈</td>
+<td>六 / 2026-12-01</td>
+</tr>
+<tr>
+<td>P24</td>
+<td>nat OUTPUT hook 被 netd 冲掉</td>
+<td><code>NECDN</code> 规则都在但
+<code>0 references</code>，<code>OUTPUT</code> 无
+<code>-j NECDN</code>；netd 在网络事件后重建 nat 表</td>
+<td>2026-12-09</td>
 </tr>
 </tbody>
 </table>
@@ -1729,7 +1804,7 @@ HTTP 本质不可持续）</td>
 <td>根因定位 ✅ +
 开机自动修复钩子<strong>已落地生效</strong>（<code>hk_oem_init.sh</code>，第
 4 次开机实测 92 秒稳定、失败自动重试）；残留：运行期状态可能偶发翻回
-<code>CONNECTING</code>，由”常驻看门狗”方案兜底（已定稿、暂不部署，附录
+<code>CONNECTING</code>，由”常驻看门狗”方案兜底（2026-11-14 已部署，附录
 A.9）</td>
 </tr>
 <tr>
@@ -1755,9 +1830,19 @@ A.9）</td>
 </tr>
 <tr>
 <td>网易云播放偶发失败（第二层 CDN，P23）</td>
-<td>❌ <strong>未闭环</strong></td>
-<td>部分江苏电信段 CDN 节点拒绝本车 eSIM 出口（ECS 调度换 DNS
-绕不开）；可选 DNAT 绕行（重启失效）或改用喜马拉雅 5.0.0</td>
+<td>✅ <strong>已闭环（工程绕行）</strong></td>
+<td>2026-12-01 落地 <code>netease_cdn_fix.sh</code>：监听 logcat 自动
+DNAT 被拒 IP 到可达节点（当前
+<code>157.255.34.33</code>），目标不可达自动轮换；2026-12-09 补
+<code>ensure_hook</code> 自愈；开机由 <code>eth0_watchdog.sh</code>
+拉起；日志/IP 表有上限</td>
+</tr>
+<tr>
+<td>P24 nat OUTPUT hook 被冲掉</td>
+<td>✅ <strong>已闭环（自愈）</strong></td>
+<td><code>ensure_hook</code> + <code>eth0_watchdog</code> 每 60
+秒检查并补回；删除 hook 实测自动恢复，日志
+<code>WARN nat OUTPUT hook re-added</code></td>
 </tr>
 <tr>
 <td>第三方应用自启动</td>
@@ -1811,14 +1896,16 @@ TLS/443）；网易云为<strong>原版</strong>
 </tr>
 <tr>
 <td>网易云</td>
-<td>首页内容加载、卡片可点、可进播放页，<strong>不再弹「当前网络不可用」</strong>（开机钩子生效）；播放仍会因第二层
-CDN（江苏电信节点 <code>ECONNREFUSED</code>）偶发失败——未解决</td>
+<td>首页内容加载、卡片可点、可进播放页，<strong>不再弹「当前网络不可用」</strong>（开机钩子生效）；第二层
+CDN 已由 <code>netease_cdn_fix.sh</code> 自动 DNAT 绕行，2026-12-01
+实测多首此前失败的歌恢复播放</td>
 </tr>
 <tr>
 <td>eth0 开机修复</td>
 <td>✅
-<strong>已落地</strong>：<code>/system/bin/hk_oem_init.sh</code>（4728
-字节，<code>md5=efe8793e…</code>）内含自修复钩子；第 4 次开机实测 92
+<strong>已落地</strong>：<code>/system/bin/hk_oem_init.sh</code>（2026-11-14
+版 <strong>4890 字节</strong>，含开机修复 + eth0 运行时看门狗启动块；md5
+以车机 <code>busybox md5sum</code> 为准）；第 4 次开机实测 92
 秒稳定、失败自动重试；脚本全文见附录 A.8</td>
 </tr>
 <tr>
@@ -1835,7 +1922,8 @@ CDN（江苏电信节点 <code>ECONNREFUSED</code>）偶发失败——未解决
 </tr>
 <tr>
 <td>iptables</td>
-<td>DNAT 0 条，无残留规则</td>
+<td><code>NECDN</code> 链由 watcher 维护（2026-12-01 实测 4 条规则，指向
+<code>157.255.34.33</code>）；不再要求“0 条”</td>
 </tr>
 <tr>
 <td>1.7.1</td>
@@ -1844,16 +1932,111 @@ HTTP，在当前链路不可持续，不再复活</strong></td>
 </tr>
 </tbody>
 </table>
+<p><strong>2026-12-01 更新</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>项</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网易云第二层 CDN</td>
+<td>✅ 自动修复：<code>/data/local/tmp/netease_cdn_fix.sh</code>（logcat
+→ 逐 IP DNAT → 目标轮换）；开机由 <code>eth0_watchdog.sh</code>
+拉起</td>
+</tr>
+<tr>
+<td>目标节点</td>
+<td><code>157.255.34.33</code>（备选
+<code>157.255.34.3 / 14.204.35.86 / 116.196.153.243 / 27.221.14.200</code>），每
+60s 健康检查</td>
+</tr>
+<tr>
+<td>资源占用</td>
+<td>约 4.6 MB RSS，CPU &lt; 0.1%；日志 32 KB 轮转（12-09 放宽到
+1MB），IP 表 ≤ 200 条</td>
+</tr>
+<tr>
+<td>TVPN</td>
+<td>车机为本地构建 <strong>1.1.2</strong>（versionCode 4，md5
+<code>abcd3032…</code>，与本地 APK 一致）；白名单
+<code>com.mmbox.xbrowser,org.smarttube.stable</code>，网易云不在白名单，与本问题无关</td>
+</tr>
+<tr>
+<td>清理</td>
+<td><code>/data/local/tmp</code> 73 MB → 152
+KB；旧测试脚本归档电脑端</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2026-12-09 更新</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>项</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nat OUTPUT hook</td>
+<td>✅ <code>ensure_hook</code> + <code>eth0_watchdog</code>
+双保险；netd 冲掉后自动补回，日志
+<code>WARN nat OUTPUT hook re-added</code></td>
+</tr>
+<tr>
+<td>IP 池</td>
+<td>9 个候选，5 分钟老化；空池 30 秒重试；探测失败保留旧池</td>
+</tr>
+<tr>
+<td>开机窗口</td>
+<td>等 <code>boot_completed</code> + eth0 IP；保留旧
+target/pool，先重放规则</td>
+</tr>
+<tr>
+<td>logcat</td>
+<td><code>System.err</code> + <code>System.out</code> +
+<code>CloudMusicNativePlayer</code> + <code>PlayService</code> 四
+tag；主动拦截 <code>[CDS]connect</code></td>
+</tr>
+<tr>
+<td>日志</td>
+<td>1MB 上限；<code>ERROR connect-fail/play-fail</code> 带
+target/pool</td>
+</tr>
+<tr>
+<td>当前状态</td>
+<td>watcher 单实例，target <code>157.255.34.33</code>，pool 9，规则
+30，播放正常</td>
+</tr>
+<tr>
+<td>443</td>
+<td><code>d5/d6.music.126.net:443</code> 仍
+refused；配置/下载域名，不阻塞音频</td>
+</tr>
+</tbody>
+</table>
 <p><strong>后续 / 待办</strong>：</p>
 <ol type="1">
-<li><strong>网易云播放层（第二层 CDN）</strong>：两条路二选一——①
-在开机钩子后台加 watcher，从 logcat 抓
+<li><strong>网易云播放层（第二层 CDN）</strong>：✅ 已落地
+watcher（<code>/data/local/tmp/netease_cdn_fix.sh</code>），从 logcat 抓
 <code>music.126.net/&lt;ip&gt;:&lt;port&gt;</code>，对连不上的 IP 自动
-DNAT 到 <code>157.255.34.3</code>（已验证有效，但属绕行），②
-接受现状、用喜马拉雅 5.0.0 主听；</li>
-<li><strong>eth0 长期可靠性</strong>：若状态在开机窗口之后再次翻回
-<code>CONNECTING</code>，实施附录 A.9
-的”常驻看门狗”（方案与回滚步骤已定稿）；</li>
+DNAT 到当前可达节点；开机由 <code>eth0_watchdog.sh</code>
+拉起。仍属绕行，节点被烧时自动换目标；</li>
+<li><strong>eth0 长期可靠性</strong>：✅
+常驻看门狗已部署（<code>/data/local/tmp/eth0_watchdog.sh</code>，60s
+采样、连续 3 次异常才 down/up、600s 冷却），由
+<code>hk_oem_init.sh</code> 开机拉起；</li>
 <li>喜马拉雅：若 5.0.0 哪天也失败，先确认该 CDN 的 443 是否被掐，再动
 App；</li>
 <li>1.7.1 若要复活只剩 HTTP→HTTPS
@@ -1875,8 +2058,10 @@ App；</li>
 </thead>
 <tbody>
 <tr>
-<td><strong>绝不执行 <code>adb root</code></strong></td>
-<td>本 ROM 会把 adbd 卡死在 offline，只能重启恢复</td>
+<td><strong>避免执行 <code>adb root</code></strong></td>
+<td>本 ROM 上 <code>adb root</code> 会重启 adbd，USB
+复合设备可能短暂消失/端口看不到；本次实测换默认 5037
+端口或重新插拔即可恢复，不一定要重启车机。非必要不要执行</td>
 </tr>
 <tr>
 <td><strong>绝不用 <code>svc wifi disable</code></strong></td>
@@ -2103,8 +2288,9 @@ SHA1/<code>CERT.SF</code>）；</li>
 <li>车机 <code>/data/local/tmp/</code>
 刻意保留：<code>hk_oem_init.sh.orig</code>（<strong>出厂原版</strong>，1961
 字节）、<code>hk_oem_init.sh.bak_20261103</code>（上一版，3958
-字节）、<code>hk_new*.sh</code>（本轮三次迭代中间版本 4416/4600/4728
-字节）、<code>su.orig</code>、<code>z-link_log/</code>；</li>
+字节）、<code>su.orig</code>、<code>z-link_log/</code>；2026-12-01
+已清理测试临时文件（<code>/data/local/tmp</code> 73 MB → 152
+KB），旧测试脚本归档电脑端；</li>
 <li>电脑端备份
 <code>device_backup_20261101/</code>（23MB）：<code>xm_data.tgz</code>、<code>ximalaya_orig.apk</code>、<code>v5.pcap</code>（5.0.0
 播放 443 全抓包）、<code>api.pcap</code>（1.7.1 恒真补丁
@@ -2122,8 +2308,11 @@ SHA1/<code>CERT.SF</code>）；</li>
 <code>( … ) &gt;/dev/null 2&gt;&amp;1 &amp;</code>
 内、<code>sys.boot_completed</code> 等待与 telnet 服务之后：</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 2) eth0 状态修复: framework 的 NetworkInfo 偶发卡在 CONNECTING</span></span><br><span class="line"><span class="comment">#    (IP 已分配但 DhcpStateMachine 超时, 且因 &quot;Already have a NetworkAgent&quot;</span></span><br><span class="line"><span class="comment">#     无法自愈; 必须重新触发一次 DHCP 才能恢复)</span></span><br><span class="line"><span class="comment">#    策略: 每 10s 采样; 连续 5 次(约 50s)稳定 CONNECTED 才算成功;</span></span><br><span class="line"><span class="comment">#          否则 ifconfig eth0 down/up 重新触发。最多 15 轮(约 3 分钟)。</span></span><br><span class="line"><span class="built_in">sleep</span> 20</span><br><span class="line">ok=0</span><br><span class="line">n=0</span><br><span class="line"><span class="keyword">while</span> [ <span class="variable">$n</span> -lt 15 ]; <span class="keyword">do</span></span><br><span class="line">  st=$(dumpsys ethernet 2&gt;/dev/null | busybox grep -m1 <span class="string">&#x27;NetworkInfo:&#x27;</span>)</span><br><span class="line">  <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$st</span>&quot;</span> <span class="keyword">in</span></span><br><span class="line">    *CONNECTED/CONNECTED*) ok=$((ok+<span class="number">1</span>)) ;;</span><br><span class="line">    *) ok=0 ;;</span><br><span class="line">  <span class="keyword">esac</span></span><br><span class="line">  [ <span class="variable">$ok</span> -ge 5 ] &amp;&amp; <span class="built_in">break</span></span><br><span class="line">  <span class="keyword">if</span> [ <span class="variable">$ok</span> -eq 0 ]; <span class="keyword">then</span></span><br><span class="line">    ifconfig eth0 down</span><br><span class="line">    <span class="built_in">sleep</span> 2</span><br><span class="line">    ifconfig eth0 up</span><br><span class="line">  <span class="keyword">fi</span></span><br><span class="line">  <span class="built_in">sleep</span> 10</span><br><span class="line">  n=$((n+<span class="number">1</span>))</span><br><span class="line"><span class="keyword">done</span></span><br></pre></td></tr></table></figure>
-<p><strong>当前生效版本</strong>：4728
-字节，<code>md5=efe8793ecd5484825e2fa4140b67a9ee</code>，<code>755 root:shell</code>。</p>
+<p><strong>当前生效版本</strong>：2026-11-14 版 <strong>4890
+字节</strong>，<code>755 root:shell</code>，在开机修复之外还启动了 eth0
+运行时看门狗（<code>/data/local/tmp/eth0_watchdog.sh</code>）；md5
+以车机 <code>busybox md5sum /system/bin/hk_oem_init.sh</code> 为准（旧版
+4728 字节的 <code>efe8793e…</code> 已不适用）。</p>
 <p><strong>部署/回滚流程（顺序不可乱）</strong>：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="string">&quot;su 0,0 mount -o remount,rw /system&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 cp -f &lt;new.sh&gt; /system/bin/hk_oem_init.sh&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 chown 0:2000 /system/bin/hk_oem_init.sh&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 chmod 755 /system/bin/hk_oem_init.sh&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 sh -n /system/bin/hk_oem_init.sh &amp;&amp; echo INSTALL_OK&quot;</span>   <span class="comment"># 必须通过才继续</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 mount -o remount,ro /system&quot;</span></span><br><span class="line"><span class="comment"># 完全回滚出厂（同时去掉 telnet 服务）：</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 cp -f /data/local/tmp/hk_oem_init.sh.orig /system/bin/hk_oem_init.sh&quot;</span></span><br><span class="line"><span class="comment"># 后续步骤同上（chown/chmod/校验/remount,ro）</span></span><br></pre></td></tr></table></figure>
 <blockquote>
@@ -2132,27 +2321,132 @@ SHA1/<code>CERT.SF</code>）；</li>
 行报错——出厂脚本本来就用 bash 语法的
 <code>function main() {</code>，不影响运行。</p>
 </blockquote>
-<h3 id="a.9-eth0-常驻看门狗方案已定稿暂不部署">A.9 eth0
-常驻看门狗（方案已定稿，暂不部署）</h3>
+<h3 id="a.9-eth0-常驻看门狗已部署">A.9 eth0 常驻看门狗（已部署）</h3>
 <blockquote>
 <p>动机：framework 会在运行期自行重试 DHCP，重试失败即把状态翻回
 <code>CONNECTING</code>（实测一次）；现有钩子只覆盖开机后 ~3
-分钟窗口。先观察现方案的稳定性，确认复发再实施。不采用 SuperSU/自制 APK
+分钟窗口。2026-11-14 已按本方案部署
+<code>/data/local/tmp/eth0_watchdog.sh</code>，由
+<code>hk_oem_init.sh</code> 开机拉起；实测参数：60s 采样、连续 3
+次异常才 down/up、两次重置至少间隔 600s。不采用 SuperSU/自制 APK
 的理由见阶段六（root 风险 + 电脑端无构建工具链）。</p>
 </blockquote>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 3) eth0 常驻看门狗: 每分钟检查一次</span></span><br><span class="line">bad=0</span><br><span class="line"><span class="keyword">while</span> <span class="literal">true</span>; <span class="keyword">do</span></span><br><span class="line">  <span class="built_in">sleep</span> 60</span><br><span class="line">  st=$(dumpsys ethernet 2&gt;/dev/null | busybox grep -m1 <span class="string">&#x27;NetworkInfo:&#x27;</span>)</span><br><span class="line">  <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$st</span>&quot;</span> <span class="keyword">in</span></span><br><span class="line">    *CONNECTED/CONNECTED*) bad=0; <span class="built_in">continue</span> ;;</span><br><span class="line">  <span class="keyword">esac</span></span><br><span class="line">  <span class="comment"># 关键保护: eth0 没有 IP 说明是真的没网(无信号/网卡未起), 不重置</span></span><br><span class="line">  busybox ip addr show eth0 2&gt;/dev/null | busybox grep -q <span class="string">&#x27;inet &#x27;</span> || &#123; bad=0; <span class="built_in">continue</span>; &#125;</span><br><span class="line">  bad=$((bad+<span class="number">1</span>))</span><br><span class="line">  [ <span class="variable">$bad</span> -lt 2 ] &amp;&amp; <span class="built_in">continue</span>          <span class="comment"># 连续 2 次(约 2 分钟)异常才动手</span></span><br><span class="line">  <span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(busybox date &#x27;+%F %T&#x27;)</span> reset: <span class="variable">$st</span>&quot;</span> &gt;&gt; /data/local/tmp/eth0_watch.<span class="built_in">log</span></span><br><span class="line">  ifconfig eth0 down</span><br><span class="line">  <span class="built_in">sleep</span> 2</span><br><span class="line">  ifconfig eth0 up</span><br><span class="line">  bad=0</span><br><span class="line">  <span class="built_in">sleep</span> 60</span><br><span class="line"><span class="keyword">done</span></span><br></pre></td></tr></table></figure>
-<p>三重保护：<strong>有 IP
-才动手</strong>（真断网不误触发）；<strong>连续 2
-次异常</strong>（躲开机竞争与抖动）；<strong>动作后间隔 60
-秒</strong>。日志写 <code>/data/local/tmp/eth0_watch.log</code>。<br />
+<blockquote>
+<p>注：上面是 2026-11-03 的设计草图；<strong>实际部署版</strong>为
+<code>/data/local/tmp/eth0_watchdog.sh</code>，参数为
+<code>BAD_LIMIT=3</code>、<code>COOLDOWN=600</code>、<code>BOOT_GRACE=240</code>，带单实例锁与日志轮转，日志写
+<code>/data/local/tmp/eth0_watchdog.log</code>。三重保护：<strong>有 IP
+才动手</strong>、<strong>连续 3
+次异常</strong>、<strong>两次重置至少间隔 600 秒</strong>。<br />
 验证清单：<code>ps | grep hk_oem_init</code> 存活 ≥10
 分钟、网络正常时日志为空、手动 <code>ifconfig eth0 down</code> 制造异常
 ≤3 分钟内自动恢复并留日志、开机时长不变。若 <code>while true</code> 被
 init 清理进程组杀掉，备选 <code>setsid</code> 脱离或改由 crond
 执行。</p>
+</blockquote>
 <h3 id="a.10-网易云第二轮可复用测试命令阶段六">A.10
 网易云第二轮可复用测试命令（阶段六）</h3>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># App 真正读到的网络状态 vs framework 新接口视角</span></span><br><span class="line">adb shell <span class="string">&quot;dumpsys ethernet 2&gt;/dev/null | busybox grep -m1 &#x27;NetworkInfo:&#x27;&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;dumpsys connectivity 2&gt;/dev/null | busybox grep -m1 &#x27;NetworkAgentInfo \[Ethernet&#x27;&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;cat /proc/uptime&quot;</span>                                        <span class="comment"># 开机时长</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 busybox dmesg 2&gt;/dev/null | busybox grep -iE &#x27;dhcpcd_eth0&#x27;&quot;</span>   <span class="comment"># DHCP 被重置的痕迹</span></span><br><span class="line">adb shell <span class="string">&quot;logcat -d -v time 2&gt;/dev/null | busybox grep -aE &#x27;EthernetNetworkFactory&#x27;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动修复（2 秒，立即生效）</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 ifconfig eth0 down; busybox sleep 2; su 0,0 ifconfig eth0 up&quot;</span></span><br><span class="line"><span class="comment"># 单 IP:端口 TCP 连通性（须 root）</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 busybox nc -w 4 &lt;IP&gt; &lt;PORT&gt; &lt; /dev/null&quot;</span></span><br><span class="line"><span class="comment"># App 实际连了哪些 CDN 端点（统计）</span></span><br><span class="line">adb shell <span class="string">&quot;logcat -d 2&gt;/dev/null | busybox grep -aoE &#x27;music\.126\.net/[0-9.]+:[0-9]+&#x27; | busybox sort | busybox uniq -c | busybox sort -rn&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 判断&quot;静默退出&quot;是否防篡改（三者全空 = 主动退出，不是崩溃）</span></span><br><span class="line">adb shell <span class="string">&quot;logcat -b crash -d&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 ls -la /data/tombstones | busybox tail -3&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;ls -la /sdcard/Android/data/com.netease.cloudmusic.iot/files/xcrash/&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 自启核查：组件声明 / 禁用位 / 进程实际启动时刻（第 22 字段 = 开机后 clock ticks）</span></span><br><span class="line">adb shell <span class="string">&quot;pm list packages -3&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;dumpsys package &lt;pkg&gt; | busybox grep -A2 &#x27;android.intent.action.BOOT_COMPLETED:&#x27;&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;dumpsys package &lt;pkg&gt; | busybox grep -A6 &#x27;disabledComponents&#x27;&quot;</span></span><br><span class="line">adb shell <span class="string">&quot;busybox cut -d&#x27; &#x27; -f22 /proc/&lt;pid&gt;/stat&quot;</span></span><br><span class="line"><span class="comment"># 网易云 NimReceiver 开机自启的禁用（重装后需重执行；dumpsys 的清单声明仍会列出，属正常）</span></span><br><span class="line">adb shell <span class="string">&quot;su 0,0 pm disable com.netease.cloudmusic.iot/com.netease.nimlib.service.NimReceiver&quot;</span></span><br></pre></td></tr></table></figure>
+<h3 id="a.11-网易云-cdn-自动修复-watcher2026-12-09-最终版">A.11 网易云
+CDN 自动修复 watcher（2026-12-09 最终版）</h3>
+<p><strong>文件</strong>：</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>路径</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/data/local/tmp/netease_cdn_fix.sh</code></td>
+<td>watcher 主体：logcat 四 tag、DNAT、IP 池、hook 自愈</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn_status.sh</code></td>
+<td>查看进程 / 目标 / 池 / 规则 / 最近日志</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn_start.sh</code></td>
+<td>手动启动（先 kill 旧实例，保证单实例）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/eth0_watchdog.sh</code></td>
+<td>eth0 看门狗；同时兜底 watcher 进程和 nat hook</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn.log</code></td>
+<td>事件日志（1MB 上限）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn.ips</code></td>
+<td>已处理 IP（≤200）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn.pool</code></td>
+<td>当前可达目标池</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn.discovered</code></td>
+<td>DNS 发现候选</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn.target</code></td>
+<td>当前生效目标</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/netease_cdn.lock</code></td>
+<td>单实例锁</td>
+</tr>
+</tbody>
+</table>
+<p><strong>原理</strong>：</p>
+<ol type="1">
+<li><code>logcat -v brief -s System.err System.out CloudMusicNativePlayer PlayService</code>
+流式读取；
+<ul>
+<li><code>System.err</code>：连接失败/超时；</li>
+<li><code>System.out</code>：<code>[CDS]connect[...]</code>；</li>
+<li><code>CloudMusicNativePlayer</code>：<code>Open Stream Fail</code>；</li>
+<li><code>PlayService</code>：<code>ERROR_CODE_PLAY</code>。</li>
+</ul></li>
+<li>对每个被拒 IP 在独立 nat 链 <code>NECDN</code> 里加一条：<br />
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">iptables -t nat -A NECDN -p tcp -d &lt;ip&gt; --dport 80 \</span><br><span class="line">  -j DNAT --to-destination &lt;target&gt;:80</span><br></pre></td></tr></table></figure></li>
+<li><strong>主动拦截</strong>：解析
+<code>[CDS]connect[iot202.../61.155.200.42:80]</code>；如果主机是
+<code>iot*</code>/<code>m[0-9]*</code>，且 IP
+属于已知江苏拒绝段，就不等错误日志直接加
+DNAT。<code>p1c</code>/<code>p2c</code> 封面主机不拦。</li>
+<li><strong>IP 池</strong>：9 个候选（同一 ctlcdn CDN），每 5 分钟
+TCP:80 探测；可达入池、不可达移出；池空每 30
+秒重试；探测全失败保留旧池。</li>
+<li><strong>开机窗口</strong>：等 <code>sys.boot_completed=1</code> +
+eth0 有 IP；target 文件跨重启保留，pick 失败时先按旧 target
+重放规则。</li>
+<li><strong>hook 自愈</strong>：<br />
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="title">ensure_hook</span></span>() &#123;</span><br><span class="line">    <span class="variable">$IPT</span> -t nat -N <span class="string">&quot;<span class="variable">$CHAIN</span>&quot;</span> 2&gt;/dev/null</span><br><span class="line">    <span class="variable">$IPT</span> -t nat -C OUTPUT -j <span class="string">&quot;<span class="variable">$CHAIN</span>&quot;</span> 2&gt;/dev/null &amp;&amp; <span class="built_in">return</span> 0</span><br><span class="line">    <span class="keyword">if</span> <span class="variable">$IPT</span> -t nat -I OUTPUT 1 -j <span class="string">&quot;<span class="variable">$CHAIN</span>&quot;</span> 2&gt;/dev/null; <span class="keyword">then</span></span><br><span class="line">        <span class="built_in">log</span> <span class="string">&quot;WARN nat OUTPUT hook missing, re-added&quot;</span></span><br><span class="line">    <span class="keyword">else</span></span><br><span class="line">        <span class="built_in">log</span> <span class="string">&quot;ERROR nat OUTPUT hook re-add failed&quot;</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><br />
+调用点：启动、<code>reapply</code>、<code>add_rule</code>、主循环每 60
+秒；<code>eth0_watchdog.sh</code> 每 60 秒再兜底一次。</li>
+<li>单实例（mkdir 锁 + pid）；启动脚本先 kill 旧实例。</li>
+</ol>
+<p><strong>异常日志</strong>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">ERROR connect-fail: ... target=... pool=...</span><br><span class="line">ERROR play-fail: ... target=... pool=...</span><br><span class="line">WARN cds-bad: &lt;ip&gt;</span><br><span class="line">WARN nat OUTPUT hook missing, re-added</span><br><span class="line">DNAT &lt;ip&gt;:80 -&gt; &lt;target&gt;:80</span><br><span class="line">reapply: N ips -&gt; target</span><br><span class="line">pool refresh: old -&gt; new targets</span><br><span class="line">target failover: old -&gt; new</span><br><span class="line">no reachable target (keep ...)</span><br><span class="line">WARN logcat exited, restarting</span><br></pre></td></tr></table></figure>
+<p>日志 1MB 上限（实测 1,228,862 B -&gt; 524,625 B）。</p>
+<p><strong>开机自启</strong>：<code>eth0_watchdog.sh</code> 开头启动
+watcher；循环内再检查 watcher 进程和 nat hook。</p>
+<p><strong>状态/手动启动</strong>：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">su 0,0 sh /data/local/tmp/netease_cdn_status.sh</span><br><span class="line">su 0,0 sh /data/local/tmp/netease_cdn_start.sh</span><br></pre></td></tr></table></figure>
+<p><strong>回滚</strong>：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">su 0,0 <span class="built_in">kill</span> $(<span class="built_in">cat</span> /data/local/tmp/netease_cdn.lock/pid)</span><br><span class="line">su 0,0 iptables -t nat -F NECDN</span><br><span class="line">su 0,0 iptables -t nat -D OUTPUT -j NECDN</span><br><span class="line">su 0,0 <span class="built_in">cp</span> /data/local/tmp/eth0_watchdog.sh.bak_20261201 /data/local/tmp/eth0_watchdog.sh</span><br></pre></td></tr></table></figure>
+<p><strong>资源实测</strong>：4 个进程约 4.6 MB RSS，CPU &lt; 0.1%。</p>
+<p><strong>边界</strong>：只处理 <code>*.music.126.net</code> 的
+80；<code>d5/d6:443</code> 是配置/下载域名，当前不
+DNAT，不阻塞音频；VIP/版权失败不是网络问题；池全不可达时用热点兜底。</p>
 <h2 id="附录-b变更记录">附录 B：变更记录</h2>
 <table>
 <colgroup>
@@ -2237,12 +2531,33 @@ eSIM 实测可用</td>
 只读”旧结论</strong>（remount 可行），<strong>开机自动修复钩子写入
 <code>hk_oem_init.sh</code> 并 4 次开机验证（92
 秒稳定，失败自动重试分支实测）</strong>；网易云回退原版；第三方自启核查
-+ <code>NimReceiver</code> 禁用；常驻看门狗方案定稿（暂不部署）</td>
++ <code>NimReceiver</code> 禁用；常驻看门狗方案定稿（后于 2026-11-14
+部署）</td>
 </tr>
 <tr>
 <td>2026-11-03</td>
 <td>本文刷新为 v7 对应版本：新增阶段六，闭环结论基准由 2026-11-01 更新至
 2026-11-03</td>
+</tr>
+<tr>
+<td>2026-12-01</td>
+<td><strong>第二层 CDN 自动修复落地</strong>：确认不是 DNS 污染（系统
+DNS 正常；江苏节点拒绝本车 eSIM 源 IP，PC 同 IP
+可连）；<code>/data/local/tmp/netease_cdn_fix.sh</code> 实时监听
+logcat，自动 DNAT 被拒 IP 到 <code>157.255.34.33</code>，目标轮换 + 日志
+32KB 轮转 + IP 表 ≤200；实测
+<code>Straight To...Number One</code>、<code>回马枪</code>
+恢复播放；eth0 看门狗确认已部署（11-14）；TVPN 车机更新为本地构建
+1.1.2；<code>/data/local/tmp</code> 73MB→152KB</td>
+</tr>
+<tr>
+<td>2026-12-09</td>
+<td><strong>hook 被 netd 冲掉</strong>：<code>NECDN</code> 规则都在但
+<code>0 references</code>、<code>OUTPUT</code> 无
+<code>-j NECDN</code>；<code>ensure_hook</code> +
+<code>eth0_watchdog</code> 自愈；补 IP 池、开机窗口、logcat 四
+tag；实测删除 hook 后自动补回，播放恢复
+<code>Stream Open Done(0)</code></td>
 </tr>
 </tbody>
 </table>
@@ -2272,7 +2587,7 @@ eSIM 实测可用</td>
 </div>
 
           <div class="post-tags">
-              <a href="/tags/%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B-%E8%BD%A6%E6%9C%BA-AC8317-eSIM-DNS-IPv6-%E7%BD%91%E7%BB%9C%E5%88%86%E6%9E%90-Ximalaya-APK%E8%A1%A5%E4%B8%81-NetEase/" rel="tag"><i class="fa fa-tag"></i> 逆向工程, 车机, AC8317, eSIM, DNS, IPv6, 网络分析, Ximalaya, APK补丁, NetEase</a>
+              <a href="/tags/%E9%80%86%E5%90%91%E5%B7%A5%E7%A8%8B-%E8%BD%A6%E6%9C%BA-AC8317-eSIM-DNS-IPv6-%E7%BD%91%E7%BB%9C%E5%88%86%E6%9E%90-Ximalaya-APK%E8%A1%A5%E4%B8%81-NetEase-CDN-DNAT-TVPN/" rel="tag"><i class="fa fa-tag"></i> 逆向工程, 车机, AC8317, eSIM, DNS, IPv6, 网络分析, Ximalaya, APK补丁, NetEase, CDN, DNAT, TVPN</a>
           </div>
 
         
