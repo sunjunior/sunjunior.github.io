@@ -30,7 +30,7 @@
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-grand-s/consolehome-main.png">
 <meta property="og:image" content="https://sunjunior.github.io/img/zte-grand-s/consolehome-wifi.png">
 <meta property="article:published_time" content="2026-11-16T11:30:00.000Z">
-<meta property="article:modified_time" content="2026-11-30T01:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-11T01:10:00.000Z">
 <meta property="article:author" content="sunjunior">
 <meta property="article:tag" content="Android, ZTE Grand S, 折腾记录, sshd, ADB, Tailscale, ConsoleHome, 系统精简, 低功耗, 常驻主机, Arch Linux, chroot">
 <meta name="twitter:card" content="summary">
@@ -196,7 +196,9 @@ libcrypto.so.4 缺失</span></a></li><li class="nav-item nav-level-4"><a class="
 熄屏断联：根因分析与修复</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E7%8E%B0%E8%B1%A1"><span class="nav-text">5.23.1 现象</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%8E%92%E6%9F%A5%E8%BF%87%E7%A8%8B"><span class="nav-text">5.23.2 排查过程</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%A0%B9%E5%9B%A0"><span class="nav-text">5.23.3 根因</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BF%AE%E5%A4%8D"><span class="nav-text">5.23.4 修复</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E7%BB%93%E6%9E%9C"><span class="nav-text">5.23.5 验证结果</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A"><span class="nav-text">5.23.6 回滚</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">5.23.7 注意事项</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%B8%A9%E5%9D%91%E6%B8%85%E5%8D%95%E7%8E%B0%E8%B1%A1-%E6%A0%B9%E5%9B%A0-%E5%A4%84%E7%90%86"><span class="nav-text">6. 踩坑清单（现象 → 根因 → 处理）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%80%A7%E8%83%BD%E5%AE%9E%E6%B5%8B"><span class="nav-text">7. 性能实测</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#cpu-%E8%B0%83%E9%A2%91%E6%9C%BA%E5%88%B6%E4%B8%8E%E9%94%81%E9%A2%91%E5%AE%9E%E9%AA%8C2026-11-17"><span class="nav-text">7.1 CPU
 调频机制与锁频实验（2026-11-17）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%86%85%E5%AD%98%E6%98%BE%E7%A4%BA%E4%B8%8E%E9%A1%B5%E7%BC%93%E5%AD%982026-11-17"><span class="nav-text">7.2
 内存显示与页缓存（2026-11-17）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%9C%E4%B8%BA-mini-linux-%E4%B8%BB%E6%9C%BA%E7%9A%84%E5%8F%AF%E8%A1%8C%E6%80%A7"><span class="nav-text">8. 作为 mini Linux
-主机的可行性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%81%9A"><span class="nav-text">8.1 能做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E8%83%BD%E5%81%9A"><span class="nav-text">8.2 不能做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E8%A6%81%E7%82%B9"><span class="nav-text">8.3 部署要点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%90%E7%BB%B4%E6%89%8B%E5%86%8C"><span class="nav-text">9. 运维手册</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E8%BF%9E%E6%8E%A5"><span class="nav-text">9.1 日常连接</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8A%B6%E6%80%81%E6%A3%80%E6%9F%A5"><span class="nav-text">9.2 状态检查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%B9-ssh-%E5%8F%A3%E4%BB%A4"><span class="nav-text">9.3 改 SSH 口令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%81%A2%E5%A4%8D%E8%A2%AB%E5%81%9C%E7%94%A8%E7%9A%84%E5%8C%85"><span class="nav-text">9.4 恢复被停用的包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A%E5%88%B0%E5%8E%9F%E6%A1%8C%E9%9D%A2"><span class="nav-text">9.5 回滚到原桌面</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%BB%91%E5%B1%8F%E6%98%AF%E5%90%A6%E6%AD%A3%E5%B8%B8"><span class="nav-text">9.6 黑屏是否正常</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C"><span class="nav-text">10. 安全边界</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="nav-text">11. 遗留问题与下一步</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-a%E9%83%A8%E7%BD%B2%E6%B8%85%E5%8D%95"><span class="nav-text">附录 A：部署清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95-1"><span class="nav-text">附录 B：验证记录</span></a></li></ol></div>
+主机的可行性</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%83%BD%E5%81%9A"><span class="nav-text">8.1 能做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E8%83%BD%E5%81%9A"><span class="nav-text">8.2 不能做</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E8%A6%81%E7%82%B9"><span class="nav-text">8.3 部署要点</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%BF%90%E7%BB%B4%E6%89%8B%E5%86%8C"><span class="nav-text">9. 运维手册</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E8%BF%9E%E6%8E%A5"><span class="nav-text">9.1 日常连接</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8A%B6%E6%80%81%E6%A3%80%E6%9F%A5"><span class="nav-text">9.2 状态检查</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%94%B9-ssh-%E5%8F%A3%E4%BB%A4"><span class="nav-text">9.3 改 SSH 口令</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%81%A2%E5%A4%8D%E8%A2%AB%E5%81%9C%E7%94%A8%E7%9A%84%E5%8C%85"><span class="nav-text">9.4 恢复被停用的包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A%E5%88%B0%E5%8E%9F%E6%A1%8C%E9%9D%A2"><span class="nav-text">9.5 回滚到原桌面</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%BB%91%E5%B1%8F%E6%98%AF%E5%90%A6%E6%AD%A3%E5%B8%B8"><span class="nav-text">9.6 黑屏是否正常</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C"><span class="nav-text">10. 安全边界</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%81%97%E7%95%99%E9%97%AE%E9%A2%98%E4%B8%8E%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="nav-text">11. 遗留问题与下一步</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%8E%E5%8A%9F%E8%80%97%E8%BF%9C%E7%A8%8B%E8%8A%82%E7%82%B9tailscale-%E6%81%AF%E5%B1%8F%E9%A3%9E%E8%A1%8C%E6%A8%A1%E5%BC%8F2026-11-16"><span class="nav-text">12.
+低功耗远程节点：Tailscale + 息屏&#x2F;飞行模式（2026-11-16）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%80%89%E5%9E%8B%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E7%94%A8%E5%AE%98%E6%96%B9-tailscale-app"><span class="nav-text">12.1 选型：为什么不用官方
+Tailscale App</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9E%B6%E6%9E%84%E4%B8%8E%E5%90%AF%E5%8A%A8%E9%93%BE"><span class="nav-text">12.2 架构与启动链</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B3%E9%94%AE%E9%97%AE%E9%A2%98%E4%B8%8E%E8%A7%A3%E5%86%B3p1p15"><span class="nav-text">12.3 关键问题与解决（P1–P15）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%9C%80%E7%BB%88%E9%85%8D%E7%BD%AE%E6%B1%87%E6%80%BB"><span class="nav-text">12.4 最终配置汇总</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%B5%8B%E9%AA%8C%E8%AF%81"><span class="nav-text">12.5 实测验证</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%87%E4%BB%B6%E6%B8%85%E5%8D%95"><span class="nav-text">12.6 文件清单</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%90%E7%BB%B4tailscale"><span class="nav-text">12.7 运维（Tailscale）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%9B%9E%E6%BB%9A-1"><span class="nav-text">12.8 回滚</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%89%E5%85%A8%E6%B3%A8%E6%84%8F"><span class="nav-text">12.9 安全注意</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD%E5%8F%AF%E9%80%89%E4%BC%98%E5%8C%96"><span class="nav-text">12.10 后续可选优化</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-a%E9%83%A8%E7%BD%B2%E6%B8%85%E5%8D%95"><span class="nav-text">附录 A：部署清单</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95-1"><span class="nav-text">附录 B：验证记录</span></a></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -299,7 +301,7 @@ libcrypto.so.4 缺失</span></a></li><li class="nav-item nav-level-4"><a class="
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-11-30 09:10:00" itemprop="dateModified" datetime="2026-11-30T09:10:00+08:00">2026-11-30</time>
+      <time title="修改时间：2026-12-11 09:10:00" itemprop="dateModified" datetime="2026-12-11T09:10:00+08:00">2026-12-11</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -439,6 +441,8 @@ sdcard 从 FAT32 迁移到 ext4（整分区直接用，2026-11-17）</a></li>
 </ul></li>
 <li><a href="#安全边界">10. 安全边界</a></li>
 <li><a href="#遗留问题与下一步">11. 遗留问题与下一步</a></li>
+<li><a href="#低功耗远程节点tailscale-息屏飞行模式2026-11-16">12.
+低功耗远程节点：Tailscale + 息屏/飞行模式（2026-11-16）</a></li>
 <li><a href="#附录-a部署清单">附录 A：部署清单</a></li>
 <li><h2 id="附录-b验证记录"><a href="#附录-b验证记录">附录
 B：验证记录</a></h2></li>
@@ -4391,9 +4395,10 @@ adbd，或直接在路由器上隔离该设备。</li>
 <tbody>
 <tr>
 <td>scp / sftp</td>
-<td><strong>不可用</strong>：当前 Go sshd 只支持 exec/session，无 sftp
-子系统</td>
-<td>重编译加 <code>pkg/sftp</code>，或换 dropbear</td>
+<td>✅ <strong>已解决（2026-12-11）</strong>：22 端口已由 Go sshd 换为
+chroot 内 dropbear，<code>ssh/scp/sftp</code> 均可用并落在 chroot
+<code>/root</code></td>
+<td>—</td>
 </tr>
 <tr>
 <td>磁盘空间</td>
@@ -4480,6 +4485,473 @@ adbd，或直接在路由器上隔离该设备。</li>
 <td>✅ 确认 ROM 自带（2014-01-27 与内核同批工具链），保持
 <code>/sbin/adbd</code> 不动</td>
 <td>无需迁移</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="低功耗远程节点tailscale-息屏飞行模式2026-11-16">12.
+低功耗远程节点：Tailscale + 息屏/飞行模式（2026-11-16）</h2>
+<blockquote>
+<p>本章记录把设备进一步调成「常驻低功耗远程节点」的完整方案：在 Android
+4.1 上用静态 <code>tailscaled</code> 接入
+tailnet，配合息屏、飞行模式、蓝牙自愈与 WiFi 看门狗，在不依赖 PC
+的前提下长期在线。<br />
+<strong>设计原则是「三条通道互不依赖」</strong>：<code>sshd:22</code>（局域网）、<code>adbd:5555</code>（局域网）、<code>tailscaled</code>（tailnet）任意一条挂了，另外两条仍可用；Tailscale
+只是<strong>新增</strong>一条通道，不替换、不复用原有通道。</p>
+<p>说明：本章成文于 2026-11-16，当时 SSH 服务为自建 Go sshd；2026-12-11
+已切换为 chroot 内的 dropbear（原生支持
+<code>scp</code>/<code>sftp</code>，见 §11），不影响本章的 Tailscale
+与省电内容。</p>
+</blockquote>
+<h3 id="选型为什么不用官方-tailscale-app">12.1 选型：为什么不用官方
+Tailscale App</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>路径</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>官方 Android App</td>
+<td>❌ F-Droid 版要求 Android 8.0+，官方 APK 要求 5.1+，本机 4.1.2</td>
+</tr>
+<tr>
+<td><strong>tailscaled 静态二进制（root）</strong></td>
+<td>✅ 实测可用：<code>1.104.7</code>，Go <code>1.27.4</code>，ARMv7
+静态 ELF</td>
+</tr>
+<tr>
+<td>frp / nps</td>
+<td>⚠️ 需公网 VPS</td>
+</tr>
+<tr>
+<td>Cloudflare Tunnel</td>
+<td>⚠️ 需域名 + 账号，链路更长</td>
+</tr>
+<tr>
+<td>bore / ngrok</td>
+<td>⚠️ 公网中继，随机端口 / 付费，且把 root SSH 暴露公网</td>
+</tr>
+<tr>
+<td>ZeroTier</td>
+<td>❌ 官方 App 同样不支持 4.1；自编译需 TUN + C++/bionic 兼容</td>
+</tr>
+<tr>
+<td>裸 WireGuard</td>
+<td>❌ 两端都在 NAT 后，无可直连公网端点</td>
+</tr>
+<tr>
+<td>路由器端口映射</td>
+<td>❌ 疑似 CGNAT（<code>MappingVariesByDestIP: true</code>），且暴露 22
+不安全</td>
+</tr>
+</tbody>
+</table>
+<p>关键判断：Tailscale 的 DERP 中继能在硬 NAT / CGNAT
+下工作，且两端本就在同一 tailnet，零额外基础设施。</p>
+<h3 id="架构与启动链">12.2 架构与启动链</h3>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">┌──────────────┐   Tailscale (DERP/直连)   ┌────────────────────────┐</span><br><span class="line">│ MacBook      │◄─────────────────────────►│ ZTE Grand S            │</span><br><span class="line">│ 100.113.218  │                           │ 100.107.4.30           │</span><br><span class="line">└──────────────┘                           │  ├─ sshd  :22   (root) │</span><br><span class="line">                                           │  ├─ adbd  :5555        │</span><br><span class="line">┌──────────────┐                           │  └─ tailscale0  MTU1280│</span><br><span class="line">│ PC archlinux │◄────── 同一 tailnet ─────►│                        │</span><br><span class="line">│ 100.92.70.68 │   （可随时下线，不再是必需） └────────────────────────┘</span><br><span class="line">└──────────────┘                                      │  WLAN</span><br><span class="line">                                                      ▼</span><br><span class="line">                                          192.168.3.0/24（同网段调测）</span><br></pre></td></tr></table></figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>通道</th>
+<th>用途</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sshd :22</code>（局域网）</td>
+<td>局域网调测（原有，保留）</td>
+<td>WiFi</td>
+</tr>
+<tr>
+<td><code>adbd :5555</code>（局域网）</td>
+<td>局域网 ADB / Windows 调试（原有，保留）</td>
+<td>WiFi</td>
+</tr>
+<tr>
+<td><code>tailscaled</code>（tailnet）</td>
+<td>远程 SSH / ADB</td>
+<td>WiFi + 出网</td>
+</tr>
+</tbody>
+</table>
+<p>启动链（全部在 <code>/data</code>，不改 <code>/system</code>）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">init</span><br><span class="line"> └─ /system/etc/install-recovery.sh          (原有)</span><br><span class="line">     ├─ setprop service.adb.tcp.port 5555    → 无线 adb</span><br><span class="line">     ├─ sshd -addr 0.0.0.0:22</span><br><span class="line">     └─ /data/local/tmp/sshd/guard.sh        (30s 循环，守护 + 自愈)</span><br><span class="line">         ├─ sshd / logcat / adbd 看门狗        (原有)</span><br><span class="line">         ├─ 蓝牙默认开启 + 蓝牙栈自愈           (新增)</span><br><span class="line">         ├─ WiFi 看门狗 + 飞行模式兜底          (改造)</span><br><span class="line">         ├─ tailscaled 看门狗                  (新增)</span><br><span class="line">         └─ 屏幕常亮抑制                       (新增)</span><br><span class="line">              └─ /data/local/tmp/ts/start-tailscaled.sh → tailscaled</span><br></pre></td></tr></table></figure>
+<h3 id="关键问题与解决p1p15">12.3 关键问题与解决（P1–P15）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>编号</th>
+<th>问题</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1</td>
+<td>Android 4.1 装不了 Tailscale App（要求 5.1+）</td>
+<td>用官方 <code>linux_arm</code> 静态二进制，root 直接跑
+<code>tailscaled</code>，TUN 模式接管 <code>tailscale0</code></td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>/dev/net/tun</code> 不存在</td>
+<td>Android 的 tun 是 <code>/dev/tun</code>（char 10:200）；每次开机软链
+<code>/dev/net/tun</code></td>
+</tr>
+<tr>
+<td>P3</td>
+<td>没有 <code>/etc/resolv.conf</code>，解析不了控制平面</td>
+<td>tailscaled 内置 bootstrap DNS 兜底；加
+<code>--accept-dns=false</code> 避免反写 Android DNS</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>init 环境没有 <code>HOME</code> → tailscaled 启动即 panic</td>
+<td>启动器显式 <code>HOME</code> / <code>XDG_CACHE_HOME</code>；必须用
+<code>env -i</code> 或重启验证</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>老 toolbox 缺
+<code>grep/sed/head/tail/wc/cp/cut</code>，<code>rm -f</code>/<code>mkdir -p</code>/<code>ln -sf</code>
+不兼容</td>
+<td>一律走 <code>busybox</code></td>
+</tr>
+<tr>
+<td>P6</td>
+<td>用 awk 解析 <code>ps</code> 取错列，<code>kill 0</code> 把自己的 SSH
+会话杀了（事故）</td>
+<td>改扫 <code>/proc/*/cmdline</code> 精确匹配，并显式跳过
+<code>0</code></td>
+</tr>
+<tr>
+<td>P7</td>
+<td>启动器指向了 CLI 而非守护进程</td>
+<td>启动器只 <code>exec tailscaled</code>，CLI 仅交互排查用</td>
+</tr>
+<tr>
+<td>P8</td>
+<td>老机器 LMK 会杀 tailscaled</td>
+<td>guard 每轮把 <code>oom_score_adj</code> 压到 <code>-17</code></td>
+</tr>
+<tr>
+<td>P9</td>
+<td>guard 每 30 秒强制亮屏，长期亮屏耗电</td>
+<td>改成标记文件开关，默认关闭；实测息屏 6 分钟 0% 丢包</td>
+</tr>
+<tr>
+<td>P10</td>
+<td><code>stay_on_while_plugged_in=3</code>：插电就永不息屏</td>
+<td>改为 <code>0</code>（比 WiFi 休眠更大的耗电源）</td>
+</tr>
+<tr>
+<td>P11</td>
+<td><code>com.fix.consolehome</code> 自带
+<code>FLAG_KEEP_SCREEN_ON</code>，开机后永不息屏</td>
+<td>guard 定向抑制：只有该锁被持有且屏幕亮着时强制熄一次</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>飞行模式默认会关掉 WiFi</td>
+<td>把 <code>airplane_mode_radios</code> 收窄为 <code>cell</code></td>
+</tr>
+<tr>
+<td>P13</td>
+<td>飞行模式会顺手停掉 <code>bluetoothd</code></td>
+<td>guard 每轮检查，按需 <code>start bluetoothd</code></td>
+</tr>
+<tr>
+<td>P14</td>
+<td>飞行模式 + 重启 = 可能永久失联</td>
+<td>guard 兜底：WiFi 连续 3 分钟无 IP 且飞行模式开着 → 退出飞行模式并开
+WiFi</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>屏幕下方虚拟键会不会唤醒屏幕？</td>
+<td>结论：不会（虚拟键），真正唤醒源是电源键与音量键</td>
+</tr>
+</tbody>
+</table>
+<p>下面展开最关键的几项。</p>
+<p><strong>P4｜init 无 HOME，tailscaled 启动即
+panic（最隐蔽）</strong></p>
+<p>手动在 SSH
+里跑一切正常，开机自启必崩：<code>logpolicy.LogsDir()</code> 走
+<code>os.UserCacheDir()</code>，Linux 下取 <code>$XDG_CACHE_HOME</code>
+或 <code>$HOME/.cache</code>；而
+<code>init → install-recovery.sh → guard.sh</code> 这条链<strong>没有
+HOME</strong>。</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">export</span> HOME=/data/local/tmp/ts</span><br><span class="line"><span class="built_in">export</span> XDG_CACHE_HOME=/data/local/tmp/ts/cache</span><br><span class="line">busybox <span class="built_in">mkdir</span> -p <span class="string">&quot;<span class="variable">$XDG_CACHE_HOME</span>&quot;</span></span><br></pre></td></tr></table></figure>
+<p>验证必须模拟「无 HOME」环境：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">busybox <span class="built_in">env</span> -i /system/bin/sh -c <span class="string">&#x27;exec /data/local/tmp/ts/start-tailscaled.sh&#x27;</span></span><br></pre></td></tr></table></figure>
+<p><strong>P6｜解析 <code>ps</code> 取错列，<code>kill 0</code>
+杀掉自己的 SSH（事故复盘）</strong></p>
+<p>busybox 的 <code>ps</code> 列序是
+<code>PID USER VSZ STAT COMMAND</code>（与 toolbox 的
+<code>USER PID ...</code> 不同），用 awk 取 <code>$2</code> 会拿到 USER
+列，匹配失败时返回空/异常值，<code>kill $p</code> 把
+<code>0</code>（进程组）杀掉：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">--- stop old guard ---</span><br><span class="line">kill guard pid=0</span><br><span class="line">Connection to 192.168.3.48 closed by remote host.</span><br></pre></td></tr></table></figure>
+<p>改为扫 <code>/proc/*/cmdline</code> 精确匹配，并显式跳过
+<code>0</code>：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="title">guard_pids</span></span>() &#123;</span><br><span class="line">  <span class="keyword">for</span> d <span class="keyword">in</span> /proc/[0-9]*; <span class="keyword">do</span></span><br><span class="line">    c=$(<span class="built_in">cat</span> <span class="string">&quot;<span class="variable">$d</span>/cmdline&quot;</span> 2&gt;/dev/null)</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$c</span>&quot;</span> <span class="keyword">in</span> *sshd/guard.sh*) <span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$&#123;d#/proc/&#125;</span>&quot;</span> ;; <span class="keyword">esac</span></span><br><span class="line">  <span class="keyword">done</span></span><br><span class="line">&#125;</span><br><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> $(guard_pids); <span class="keyword">do</span> <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$p</span>&quot;</span> <span class="keyword">in</span> <span class="string">&#x27;&#x27;</span>|0) <span class="built_in">continue</span> ;; <span class="keyword">esac</span>; <span class="built_in">kill</span> <span class="string">&quot;<span class="variable">$p</span>&quot;</span>; <span class="keyword">done</span></span><br></pre></td></tr></table></figure>
+<p><strong>P10 / P11｜屏幕常亮的两个源头</strong></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># P10：插电不常亮</span></span><br><span class="line">content update --uri content://settings/system --<span class="built_in">bind</span> value:i:0 \</span><br><span class="line">  --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;stay_on_while_plugged_in&#x27;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># P11：ConsoleHome 持有 KEEP_SCREEN_ON_FLAG 时，定向熄一次屏</span></span><br><span class="line">PWR=$(dumpsys power 2&gt;/dev/null)</span><br><span class="line"><span class="keyword">case</span> <span class="string">&quot;<span class="variable">$PWR</span>&quot;</span> <span class="keyword">in</span></span><br><span class="line">  *<span class="string">&quot;KEEP_SCREEN_ON_FLAG&#x27; activated&quot;</span>*)</span><br><span class="line">    <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$PWR</span>&quot;</span> <span class="keyword">in</span></span><br><span class="line">      *mPowerState=0*) : ;;</span><br><span class="line">      *) input keyevent 26 2&gt;/dev/null</span><br><span class="line">         <span class="built_in">echo</span> <span class="string">&quot;<span class="subst">$(date)</span> KEEP_SCREEN_ON_FLAG held -&gt; screen off&quot;</span> &gt;&gt; <span class="string">&quot;<span class="variable">$LOG</span>&quot;</span> ;;</span><br><span class="line">    <span class="keyword">esac</span> ;;</span><br><span class="line"><span class="keyword">esac</span></span><br></pre></td></tr></table></figure>
+<p><strong>P12 / P13 / P14｜飞行模式的三个副作用</strong></p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># P12：飞行模式只关蜂窝，不动 WiFi/蓝牙</span></span><br><span class="line">content update --uri content://settings/system --<span class="built_in">bind</span> value:s:cell \</span><br><span class="line">  --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;airplane_mode_radios&#x27;&quot;</span></span><br><span class="line">content update --uri content://settings/system --<span class="built_in">bind</span> value:i:1 \</span><br><span class="line">  --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;airplane_mode_on&#x27;&quot;</span></span><br><span class="line">am broadcast -a android.intent.action.AIRPLANE_MODE --ez state <span class="literal">true</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># P13：蓝牙显示开但 bluetoothd 被停 → 自愈</span></span><br><span class="line"><span class="keyword">if</span> [ <span class="string">&quot;<span class="subst">$(getprop bluetooth.isEnabled)</span>&quot;</span> = <span class="string">&quot;true&quot;</span> ] &amp;&amp; \</span><br><span class="line">   [ <span class="string">&quot;<span class="subst">$(getprop init.svc.bluetoothd)</span>&quot;</span> != <span class="string">&quot;running&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">  start bluetoothd</span><br><span class="line"><span class="keyword">fi</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># P14：WiFi 连续 3 分钟无 IP 且飞行模式开着 → 退出飞行模式并开 WiFi</span></span><br><span class="line"><span class="keyword">if</span> [ <span class="string">&quot;<span class="variable">$DOWN</span>&quot;</span> -ge 6 ] &amp;&amp; [ <span class="string">&quot;<span class="subst">$(content query --uri content://settings/system \</span></span></span><br><span class="line"><span class="subst"><span class="string">     --where <span class="string">&quot;name=&#x27;airplane_mode_on&#x27;&quot;</span> | busybox grep -o &#x27;value=[01]&#x27;)</span>&quot;</span> = <span class="string">&quot;value=1&quot;</span> ]; <span class="keyword">then</span></span><br><span class="line">  content update --uri content://settings/system --<span class="built_in">bind</span> value:i:0 \</span><br><span class="line">    --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;airplane_mode_on&#x27;&quot;</span></span><br><span class="line">  am broadcast -a android.intent.action.AIRPLANE_MODE --ez state <span class="literal">false</span></span><br><span class="line">  svc wifi <span class="built_in">enable</span></span><br><span class="line"><span class="keyword">fi</span></span><br></pre></td></tr></table></figure>
+<p><strong>P15｜虚拟键不会唤醒屏幕（证据链）</strong></p>
+<ol type="1">
+<li>输入设备清单里只有
+<code>Synaptics_RMI4</code>、<code>pmic8xxx_pwrkey</code>、<code>gpio-keys</code>
+等，<strong>没有 MENU/HOME/BACK 独立设备</strong>；</li>
+<li><code>getevent -lp /dev/input/event0</code>
+显示触摸屏只上报触摸事件，<strong>没有任何 MENU/HOME/BACK
+键码</strong>；</li>
+<li>内核唤醒源（<code>/sys/kernel/debug/wakeup_sources</code>）里
+<strong>Synaptics 触摸屏 / i2c-3-0022 不在其中</strong>。</li>
+</ol>
+<p>因此那三个是屏幕内的软件导航键，屏幕一灭就不存在。真正会点亮屏幕的只有电源键（必须保留）和音量键（<code>gpio-keys.kl</code>
+中为 <code>WAKE_DROPPED</code>，可去掉）。</p>
+<h3 id="最终配置汇总">12.4 最终配置汇总</h3>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 屏幕 / 电源</span></span><br><span class="line">wifi_sleep_policy            = 2      <span class="comment"># 永不休眠</span></span><br><span class="line">stay_on_while_plugged_in     = 0      <span class="comment"># 插电不常亮</span></span><br><span class="line">screen_off_timeout           = 15000  <span class="comment"># 15 秒熄屏</span></span><br><span class="line"><span class="comment"># 射频</span></span><br><span class="line">airplane_mode_on             = 1      <span class="comment"># 只关蜂窝（SIM 本来 ABSENT）</span></span><br><span class="line">airplane_mode_radios         = cell</span><br><span class="line"><span class="comment"># 守护</span></span><br><span class="line">tailscaled: --tun=tailscale0 --state=/data/local/tmp/ts/state \</span><br><span class="line">            --socket=/data/local/tmp/ts/tailscaled.sock --port=41641 --no-logs-no-support</span><br><span class="line">oom_score_adj                = -17    <span class="comment"># tailscaled</span></span><br></pre></td></tr></table></figure>
+<h3 id="实测验证">12.5 实测验证</h3>
+<p><strong>四通道并存（飞行模式开启状态）</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>通道</th>
+<th>命令</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tailnet 直连</td>
+<td><code>tailscale ping zte-grand-s</code></td>
+<td><code>pong ... via 192.168.3.48:41641 in 6ms</code></td>
+</tr>
+<tr>
+<td>SSH / tailnet</td>
+<td><code>ssh root@zte-grand-s</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td>SSH / LAN</td>
+<td><code>ssh root@192.168.3.48</code></td>
+<td>OK</td>
+</tr>
+<tr>
+<td>ADB / tailnet</td>
+<td><code>adb connect 100.107.4.30:5555</code></td>
+<td><code>device</code></td>
+</tr>
+<tr>
+<td>ADB / LAN</td>
+<td><code>adb connect 192.168.3.48:5555</code></td>
+<td><code>device</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>息屏稳定性（6 分钟）</strong>：18 次采样，局域网 ping 18/18
+通，tailnet 直连 4–28 ms，无丢包。</p>
+<p><strong>进程自愈</strong>：<code>kill tailscaled(17363)</code> → 45
+秒内 guard 拉起 <code>17508</code>，状态回到 <code>Running</code>
+并重新直连。</p>
+<p><strong>重启验证（两次）</strong>：第一次暴露 P4（每 37 秒
+panic）；修复后第二次重启实测：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">uptime 75s</span><br><span class="line">wlan0      inet addr:192.168.3.48          ✅</span><br><span class="line">airplane   on=1  radios=cell               ✅</span><br><span class="line">adbd       running, 0.0.0.0:5555 LISTEN    ✅</span><br><span class="line">sshd       -addr 0.0.0.0:22                ✅</span><br><span class="line">tailscaled pid=1128  oom=-17               ✅</span><br><span class="line">tailscale0 inet 100.107.4.30               ✅</span><br><span class="line">tailscale  Running（direct）                ✅</span><br><span class="line">bluetoothd running                         ✅</span><br></pre></td></tr></table></figure>
+<h3 id="文件清单">12.6 文件清单</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>路径</th>
+<th>权限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/data/local/tmp/tailscale</code></td>
+<td>755 root</td>
+<td>CLI（约 22 MB）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/tailscaled</code></td>
+<td>755 root</td>
+<td>守护进程（约 26 MB）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/ts/start-tailscaled.sh</code></td>
+<td>755 root</td>
+<td>启动器（补 TUN 软链、HOME/XDG、日志定长）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/ts/state</code></td>
+<td>600 root</td>
+<td><strong>节点密钥，勿外传</strong></td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/ts/cache/</code></td>
+<td>700 root</td>
+<td>logpolicy 缓存（P4）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/ts/tailscaled.sock</code></td>
+<td>—</td>
+<td>localapi socket</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/ts/tailscaled.log</code></td>
+<td>600 root</td>
+<td>运行日志</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/sshd/guard.sh</code></td>
+<td>755 root</td>
+<td>统一守护脚本（含 tailscaled / 蓝牙 / 电源检查）</td>
+</tr>
+<tr>
+<td><code>/data/local/tmp/sshd/boot.log</code></td>
+<td>—</td>
+<td>启动/看门狗事件日志</td>
+</tr>
+</tbody>
+</table>
+<h3 id="运维tailscale">12.7 运维（Tailscale）</h3>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 远程登录</span></span><br><span class="line">ssh root@zte-grand-s                 <span class="comment"># MagicDNS</span></span><br><span class="line">ssh root@100.107.4.30                <span class="comment"># 直连 IP</span></span><br><span class="line">adb connect 100.107.4.30:5555</span><br><span class="line"></span><br><span class="line"><span class="comment"># 节点状态</span></span><br><span class="line">/data/local/tmp/tailscale --socket=/data/local/tmp/ts/tailscaled.sock status</span><br><span class="line">/data/local/tmp/tailscale --socket=/data/local/tmp/ts/tailscaled.sock netcheck</span><br><span class="line"></span><br><span class="line"><span class="comment"># 关键状态速查</span></span><br><span class="line"><span class="built_in">cat</span> /proc/uptime</span><br><span class="line">busybox ifconfig wlan0 | busybox grep <span class="string">&quot;inet addr&quot;</span></span><br><span class="line">busybox ifconfig tailscale0</span><br><span class="line">dumpsys power | busybox grep -E <span class="string">&quot;mPowerState=|KEEP_SCREEN_ON&quot;</span></span><br><span class="line">content query --uri content://settings/system --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;airplane_mode_on&#x27;&quot;</span></span><br><span class="line">busybox pidof tailscaled; <span class="built_in">cat</span> /proc/$(busybox pidof tailscaled)/oom_score_adj</span><br><span class="line"></span><br><span class="line"><span class="comment"># 日志</span></span><br><span class="line">busybox <span class="built_in">tail</span> -20 /data/local/tmp/ts/tailscaled.log</span><br><span class="line">busybox <span class="built_in">tail</span> -20 /data/local/tmp/sshd/boot.log</span><br><span class="line">busybox <span class="built_in">tail</span> -20 /data/local/tmp/sshd/guard.log</span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启 tailscaled（guard 会在 30s 内自愈，也可手动）</span></span><br><span class="line"><span class="built_in">kill</span> $(busybox pidof tailscaled)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 手动熄屏 / 亮屏</span></span><br><span class="line">input keyevent 26      <span class="comment"># 熄屏</span></span><br><span class="line">input keyevent 224     <span class="comment"># 亮屏</span></span><br></pre></td></tr></table></figure>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>现象</th>
+<th>排查</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tailscale ping</code> 超时，SSH 局域网正常</td>
+<td><code>busybox pidof tailscaled</code>；看
+<code>ts/tailscaled.log</code></td>
+<td>无进程 → 看是否 panic（P4）；有进程 → <code>status</code> 看是否
+<code>NeedsLogin</code></td>
+</tr>
+<tr>
+<td>节点显示 <code>NeedsLogin</code></td>
+<td><code>tailscale status</code></td>
+<td><code>tailscale up --hostname=zte-grand-s --accept-dns=false</code>，按提示授权</td>
+</tr>
+<tr>
+<td>WiFi 掉，adb/ssh 都断</td>
+<td>本地插 USB</td>
+<td>guard 5 分钟后自动切 adbd 到 USB 模式；WiFi 恢复后自动切回 5555</td>
+</tr>
+<tr>
+<td>屏幕一直亮</td>
+<td><code>dumpsys power \| grep KEEP_SCREEN_ON</code></td>
+<td>确认 guard 在跑；必要时 <code>input keyevent 26</code></td>
+</tr>
+<tr>
+<td>蓝牙显示开但无功能</td>
+<td><code>getprop init.svc.bluetoothd</code></td>
+<td><code>start bluetoothd</code>（guard 也会自动做）</td>
+</tr>
+<tr>
+<td>飞行模式下重启后失联</td>
+<td>—</td>
+<td>guard 3 分钟内自动退出飞行模式并开 WiFi</td>
+</tr>
+<tr>
+<td><code>adb connect</code> 卡住</td>
+<td>目标 IP 是否 <code>100.x</code> 而 tailscaled 已挂</td>
+<td>先修 tailscaled，或改用局域网 IP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="回滚-1">12.8 回滚</h3>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 1) 停 tailscale 守护，恢复原始 guard（含原来的 30s 强制亮屏）</span></span><br><span class="line"><span class="built_in">kill</span> $(busybox pidof tailscaled)</span><br><span class="line">busybox <span class="built_in">cp</span> /data/local/tmp/sshd/guard.sh.bak-20261116-110532 /data/local/tmp/sshd/guard.sh</span><br><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> $(<span class="keyword">for</span> d <span class="keyword">in</span> /proc/[0-9]*; <span class="keyword">do</span> c=$(<span class="built_in">cat</span> <span class="variable">$d</span>/cmdline 2&gt;/dev/null); <span class="keyword">case</span> <span class="string">&quot;<span class="variable">$c</span>&quot;</span> <span class="keyword">in</span> *sshd/guard.sh*) <span class="built_in">echo</span> <span class="variable">$&#123;d#/proc/&#125;</span>;; <span class="keyword">esac</span>; <span class="keyword">done</span>); <span class="keyword">do</span> <span class="built_in">kill</span> <span class="variable">$p</span>; <span class="keyword">done</span></span><br><span class="line">busybox setsid sh /data/local/tmp/sshd/guard.sh &gt;&gt; /data/local/tmp/sshd/guard.log 2&gt;&amp;1 &lt; /dev/null &amp;</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) 恢复电源/射频设置</span></span><br><span class="line">content update --uri content://settings/system --<span class="built_in">bind</span> value:i:3 --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;stay_on_while_plugged_in&#x27;&quot;</span></span><br><span class="line">content update --uri content://settings/system --<span class="built_in">bind</span> value:i:0 --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;airplane_mode_on&#x27;&quot;</span></span><br><span class="line">am broadcast -a android.intent.action.AIRPLANE_MODE --ez state <span class="literal">false</span></span><br><span class="line">content update --uri content://settings/system --<span class="built_in">bind</span> value:s:cell,bluetooth,wifi,nfc,wimax --<span class="built_in">where</span> <span class="string">&quot;name=&#x27;airplane_mode_radios&#x27;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3) 从 tailnet 移除节点（管理后台 Devices → zte-grand-s → Remove）</span></span><br><span class="line"><span class="comment"># 4) 删除文件</span></span><br><span class="line">busybox <span class="built_in">rm</span> -rf /data/local/tmp/ts /data/local/tmp/tailscale /data/local/tmp/tailscaled</span><br></pre></td></tr></table></figure>
+<h3 id="安全注意">12.9 安全注意</h3>
+<ol type="1">
+<li><code>/data/local/tmp/ts/state</code>
+含节点私钥，<strong>不要打包外发</strong>；迁移时用
+<code>tailscale up --authkey</code> 重新登录。</li>
+<li><code>sshd</code> 允许 root 免密登录，仅靠
+<code>authorized_keys</code>；tailnet 内任何设备都能直连 22 端口 ——
+建议用 ACL 限制到具体设备，或关闭 root 直登。</li>
+<li><code>adbd 5555</code> 绑定 <code>0.0.0.0</code>，在 tailnet
+与局域网都可连，注意 USB 调试风险。</li>
+<li>飞行模式只关蜂窝，<strong>不提供任何网络隔离效果</strong>。</li>
+<li>不要把 tailscaled 的 <code>--state</code> 放到
+<code>/data/local/tmp</code> 以外的可写目录给非 root。</li>
+</ol>
+<h3 id="后续可选优化">12.10 后续可选优化</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>项目</th>
+<th>收益</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>去掉音量键 <code>WAKE_DROPPED</code></td>
+<td>消除唯一的意外唤醒源</td>
+<td>改 <code>/system/usr/keylayout/gpio-keys.kl</code> + 重启框架</td>
+</tr>
+<tr>
+<td><code>--advertise-routes=192.168.3.0/24</code></td>
+<td>手机取代 PC 当子网路由，可远程访问路由器后台等</td>
+<td>需管理后台批准 + 对端 <code>--accept-routes</code></td>
+</tr>
+<tr>
+<td>自建 DERP / 就近节点</td>
+<td>远程直连延迟从 ~160 ms 降到更低</td>
+<td>需一台公网服务器</td>
+</tr>
+<tr>
+<td>换新电池 / 定时插座</td>
+<td>降低老电池长期满电鼓包风险</td>
+<td>硬件成本</td>
 </tr>
 </tbody>
 </table>
