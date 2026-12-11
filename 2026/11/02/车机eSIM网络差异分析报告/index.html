@@ -28,7 +28,7 @@
 <meta property="og:description" content="本文档是独立自包含的：不依赖任何其他文件即可开展工作。所有背景、结论、命令、脚本、坑与红线都在本文内。 对象：别克英朗车机（AC8317 &#x2F; Android 6.0，ro.fota.device&#x3D;ONSTAR_LITE_K215，OEM shinco） 内容说明：全文按”阶段目标 → 问题 → 闭环”组织，结论以 2026-12-09 的最新实测为准（含 2026-12-01 第二层 CDN 复测">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02T01:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-09T01:30:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T05:40:00.000Z">
 <meta property="article:author" content="sunjunior">
 <meta property="article:tag" content="逆向工程, 车机, AC8317, eSIM, DNS, IPv6, 网络分析, Ximalaya, APK补丁, NetEase, CDN, DNAT, TVPN">
 <meta name="twitter:card" content="summary">
@@ -278,7 +278,7 @@ CDN 自动修复 watcher（2026-12-09 最终版）</span></a></li></ol></li><li 
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-09 09:30:00" itemprop="dateModified" datetime="2026-12-09T09:30:00+08:00">2026-12-09</time>
+      <time title="修改时间：2026-12-09 13:40:00" itemprop="dateModified" datetime="2026-12-09T13:40:00+08:00">2026-12-09</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -366,10 +366,13 @@ href="#阶段六11-02--11-03网易云第二轮补丁验证防篡改逆向与开�
 结论速览（先读这段，含截至 2026-12-09 的最新结论）</h2>
 <blockquote>
 <p>2026-12-01 更新：第 5 条（第二层 CDN）已从“未解决”改为“自动 DNAT
-绕行已落地”。</p>
+绕行已落地”；其余结论仍以 2026-11-03 实测为准。</p>
 <p>2026-12-09 更新：进一步发现 netd 会冲掉 nat OUTPUT 的 hook，已加
 <code>ensure_hook</code> 自愈；同时补 IP 池、开机窗口与 logcat 四
 tag。</p>
+<p>2026-12-09 晚（第二轮收尾）：重启后仍不能播放，定位到 <strong>watcher
+未启动（锁文件残留上一次开机的 pid）+ <code>:443</code> 未纳入
+DNAT</strong>；已修复并实测恢复（详见 §7 与附录 A.11）。</p>
 </blockquote>
 <ol type="1">
 <li><strong>eSIM 链路上存在一台”网络深处的中间盒”，对特定 App
@@ -415,7 +418,10 @@ logcat，把被拒 IP 的 <code>:80</code> 连接改道到可达节点
 watcher 换目标。2026-12-09 进一步定位到：netd 在网络事件后会重建 nat
 表，冲掉 <code>OUTPUT -j NECDN</code>，导致规则
 <code>0 references</code>；watcher 与 <code>eth0_watchdog</code> 已加入
-hook 自愈。</li>
+hook 自愈。同日第二轮收尾确认：失败时 hook 与链内规则都可能丢、watcher
+可能因锁 pid 复用根本没起来，且
+<code>d5/d6:443</code>（配置/下载）同样落在拒绝段；现已覆盖
+<code>:80 + :443</code>、加链规则数自检与锁校验，并改为启动即恢复规则。</li>
 <li>早前这些结论<strong>均已被实验推翻或更正</strong>：IPv6 无路由、“仅
 WiFi”策略、DNS 解析失败是喜马拉雅主因、封禁按 IP
 仓库且换节点可持续，以及 <strong>“/system 分区只读、remount
@@ -1441,6 +1447,52 @@ hook。</li>
 后触发一次失败，日志出现
 <code>WARN nat OUTPUT hook re-added</code>，hook 自动恢复。</li>
 </ul>
+<p><strong>2026-12-09
+第二轮复测：重启后不能播的两个残留原因（收尾）</strong>：</p>
+<ul>
+<li><strong>现场</strong>：重启后 <code>iptables -t nat -S OUTPUT</code>
+只剩 <code>-P OUTPUT ACCEPT</code>，没有 <code>-j NECDN</code>；watcher
+未运行；<code>netease_cdn.lock/pid</code> 还是上一次开机留下的 pid，而
+<code>/proc/&lt;pid&gt;/cmdline</code> 为空（pid
+已被别的进程复用）。<code>netease_cdn.log</code> 里重启前最后一条停在
+<code>08:21:16</code>，之后 4.5
+小时无输出——下午那次失败因此没有实时日志（<code>logcat</code>
+缓冲随重启清空）。</li>
+<li><strong>失败指纹（可复现）</strong>：<code>[CDS]connect[iot102.music.126.net/180.97.205.58:80]</code>（同时竞速
+<code>222.185.228.100</code>、<code>58.211.15.149</code>，都属江苏拒绝段）→
+<code>Player(9) Open Stream Fail(1)</code> →
+<code>ERROR_CODE_PLAY:-1004</code>。hook 补回后同一批歌
+<code>Player(10~17) Stream Open Done(0)</code>。<strong>结论：跟
+VIP/版权、IP 池内容、target 可达性无关，是 DNAT 没生效。</strong></li>
+<li><strong>残留问题 1：锁 pid 跨重启残留，watcher
+未启动</strong>。锁文件里还是上一次开机的
+pid（<code>12843</code>），重启后该 pid 已不存在/可能被复用；旧逻辑只做
+<code>kill -0</code>，pid
+一旦被复用就会误判”已有实例”而静默退出。本次重启后 watcher
+确实没起来（无进程、无新 <code>start</code> 日志），现改为必须校验
+<code>/proc/&lt;pid&gt;/cmdline</code> 含
+<code>netease_cdn_fix.sh</code> 才认为实例存在，否则接管旧锁并记
+<code>WARN stale lock pid ..., overriding</code>。</li>
+<li><strong>残留问题 2：<code>:443</code> 未覆盖</strong>。日志里
+<code>d5/d6.music.126.net/117.92.139.41 (port 443) ECONNREFUSED</code>
+每分钟数十条，播放器的 <code>CustomConfigFetcher</code>
+反复重试、每次白等 10 秒；<code>:443</code>
+同样落在江苏拒绝段。修复：每个 IP 同时下 <code>:80</code> 和
+<code>:443</code> 两条 DNAT（规则数 = IP 数 × 2），切换后该错误降为
+<strong>0</strong>（<code>157.255.34.33:443</code> 对 d5/d6 的 TLS
+证书校验通过）。</li>
+<li><strong>另外三处加固</strong>：① 主循环把 <code>NECDN</code>
+规则数与 <code>ips × 2</code> 比对（20% 容差），少了就重建，记
+<code>WARN chain rules missing (n/m), reapply</code>；② 启动先用上一次的
+target/ips 立即 <code>reapply</code> 再做探测（原先探测约 50
+秒，这期间链是空的），实测 1 秒内 12 条、十几秒补满；③
+<code>reapply</code> 加 <code>$LOCK/reapply</code> 互斥，避免主循环与
+logcat 线程同时 <code>-F</code> 交错只加了一半规则。</li>
+<li><strong>收尾实测（13:07 之后）</strong>：hook
+<code>1 references</code>、规则 60 条（30 IP × 80/443）、target
+<code>157.255.34.33</code>、pool 23；日志 <code>ERROR</code> 0
+条；<code>Player(21/22) Stream Open Done(0)</code>。</li>
+</ul>
 <p><strong>4）开机自动修复 eth0（最终方案，已落地）</strong></p>
 <ul>
 <li><strong>根因澄清</strong>：同一个车机两个视角不一致——<code>dumpsys connectivity</code>
@@ -1701,6 +1753,20 @@ NimReceiver 即一例）</td>
 <code>-j NECDN</code>；netd 在网络事件后重建 nat 表</td>
 <td>2026-12-09</td>
 </tr>
+<tr>
+<td>P25</td>
+<td>锁 pid 跨重启复用</td>
+<td>锁文件 pid 被新进程复用，<code>kill -0</code> 成功 → watcher
+误判”已有实例”静默退出，重启后无 hook、无规则</td>
+<td>2026-12-09</td>
+</tr>
+<tr>
+<td>P26</td>
+<td><code>:443</code> 未纳入 DNAT</td>
+<td><code>d5/d6.music.126.net:443</code>（配置/下载）同样落在江苏拒绝段，每分钟数十条
+<code>ECONNREFUSED</code>，每次 10 秒超时</td>
+<td>2026-12-09</td>
+</tr>
 </tbody>
 </table>
 <h2 id="问题闭环情况">6. 问题闭环情况</h2>
@@ -1832,14 +1898,29 @@ A.9）</td>
 DNAT 被拒 IP 到可达节点（当前
 <code>157.255.34.33</code>），目标不可达自动轮换；2026-12-09 补
 <code>ensure_hook</code> 自愈；开机由 <code>eth0_watchdog.sh</code>
-拉起；日志/IP 表有上限</td>
+拉起；日志/IP 表有上限。同日收尾：DNAT 扩到 <code>:443</code>，锁 pid
+复用与链规则缺失均自愈</td>
 </tr>
 <tr>
 <td>P24 nat OUTPUT hook 被冲掉</td>
 <td>✅ <strong>已闭环（自愈）</strong></td>
 <td><code>ensure_hook</code> + <code>eth0_watchdog</code> 每 60
 秒检查并补回；删除 hook 实测自动恢复，日志
-<code>WARN nat OUTPUT hook re-added</code></td>
+<code>WARN nat OUTPUT hook re-added</code>；链内规则数也按
+<code>ips × 2</code> 自检</td>
+</tr>
+<tr>
+<td>P25 锁 pid 复用</td>
+<td>✅ <strong>已闭环（自愈）</strong></td>
+<td>锁检查增加 <code>/proc/&lt;pid&gt;/cmdline</code> 校验，非 watcher
+即接管；日志 <code>WARN stale lock pid ..., overriding</code></td>
+</tr>
+<tr>
+<td>P26 <code>:443</code> 未覆盖</td>
+<td>✅ <strong>已闭环（自愈）</strong></td>
+<td>每个 IP 同时 DNAT
+<code>:80</code>/<code>:443</code>；<code>d5/d6:443</code>
+拒绝从每分钟数十条降为 0，TLS 证书校验通过</td>
 </tr>
 <tr>
 <td>第三方应用自启动</td>
@@ -2013,13 +2094,31 @@ target/pool</td>
 </tr>
 <tr>
 <td>当前状态</td>
-<td>watcher 单实例，target <code>157.255.34.33</code>，pool 9，规则
-30，播放正常</td>
+<td>watcher 单实例（锁校验），target <code>157.255.34.33</code>，pool
+23，规则 60（30 IP × 80/443），13:07 后 <code>ERROR</code> 0 条</td>
+</tr>
+<tr>
+<td>单实例锁</td>
+<td><code>mkdir</code> + <code>/proc/&lt;pid&gt;/cmdline</code>
+校验；pid 被复用则接管，日志
+<code>WARN stale lock pid ..., overriding</code></td>
+</tr>
+<tr>
+<td>链规则自检</td>
+<td>每 60 秒按 <code>ips × 2</code> 比对（20% 容差），缺失即
+<code>reapply</code>，日志
+<code>WARN chain rules missing (n/m)</code></td>
+</tr>
+<tr>
+<td>启动恢复</td>
+<td>先用上次 target/ips 立即恢复规则，再探测（实测 1 秒内 12
+条，十几秒补满）</td>
 </tr>
 <tr>
 <td>443</td>
-<td><code>d5/d6.music.126.net:443</code> 仍
-refused；配置/下载域名，不阻塞音频</td>
+<td>✅ <strong>已纳入
+DNAT</strong>；<code>d5/d6.music.126.net:443</code> 改道
+<code>157.255.34.33:443</code>（TLS 证书校验通过），拒绝日志归零</td>
 </tr>
 </tbody>
 </table>
@@ -2412,8 +2511,9 @@ CDN 自动修复 watcher（2026-12-09 最终版）</h3>
 <li><code>CloudMusicNativePlayer</code>：<code>Open Stream Fail</code>；</li>
 <li><code>PlayService</code>：<code>ERROR_CODE_PLAY</code>。</li>
 </ul></li>
-<li>对每个被拒 IP 在独立 nat 链 <code>NECDN</code> 里加一条：<br />
-<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">iptables -t nat -A NECDN -p tcp -d &lt;ip&gt; --dport 80 \</span><br><span class="line">  -j DNAT --to-destination &lt;target&gt;:80</span><br></pre></td></tr></table></figure></li>
+<li>对每个被拒 IP 在独立 nat 链 <code>NECDN</code>
+里加两条（<code>:80</code> 音频流、<code>:443</code> 配置/下载）：<br />
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> 80 443; <span class="keyword">do</span></span><br><span class="line">    iptables -t nat -A NECDN -p tcp -d &lt;ip&gt; --dport <span class="variable">$p</span> \</span><br><span class="line">      -j DNAT --to-destination &lt;target&gt;:<span class="variable">$p</span></span><br><span class="line"><span class="keyword">done</span></span><br></pre></td></tr></table></figure></li>
 <li><strong>主动拦截</strong>：解析
 <code>[CDS]connect[iot202.../61.155.200.42:80]</code>；如果主机是
 <code>iot*</code>/<code>m[0-9]*</code>，且 IP
@@ -2429,10 +2529,22 @@ eth0 有 IP；target 文件跨重启保留，pick 失败时先按旧 target
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="title">ensure_hook</span></span>() &#123;</span><br><span class="line">    <span class="variable">$IPT</span> -t nat -N <span class="string">&quot;<span class="variable">$CHAIN</span>&quot;</span> 2&gt;/dev/null</span><br><span class="line">    <span class="variable">$IPT</span> -t nat -C OUTPUT -j <span class="string">&quot;<span class="variable">$CHAIN</span>&quot;</span> 2&gt;/dev/null &amp;&amp; <span class="built_in">return</span> 0</span><br><span class="line">    <span class="keyword">if</span> <span class="variable">$IPT</span> -t nat -I OUTPUT 1 -j <span class="string">&quot;<span class="variable">$CHAIN</span>&quot;</span> 2&gt;/dev/null; <span class="keyword">then</span></span><br><span class="line">        <span class="built_in">log</span> <span class="string">&quot;WARN nat OUTPUT hook missing, re-added&quot;</span></span><br><span class="line">    <span class="keyword">else</span></span><br><span class="line">        <span class="built_in">log</span> <span class="string">&quot;ERROR nat OUTPUT hook re-add failed&quot;</span></span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure><br />
 调用点：启动、<code>reapply</code>、<code>add_rule</code>、主循环每 60
 秒；<code>eth0_watchdog.sh</code> 每 60 秒再兜底一次。</li>
-<li>单实例（mkdir 锁 + pid）；启动脚本先 kill 旧实例。</li>
+<li><strong>链规则自检</strong>：主循环每 60 秒取
+<code>iptables -t nat -S NECDN | grep -c '^-A'</code>，与
+<code>ips × 2</code> 比对；低于 80% 即 <code>reapply</code>，日志
+<code>WARN chain rules missing (n/m), reapply</code>（netd
+偶尔只清掉链内规则、留着 OUTPUT 跳转）。</li>
+<li><strong>启动即恢复</strong>：先用上一次的
+<code>netease_cdn.target</code> + <code>netease_cdn.ips</code> 立即
+<code>reapply</code>，再做 DNS/池探测；避免启动后约 50 秒的空窗期。</li>
+<li><strong><code>reapply</code> 互斥</strong>：用
+<code>$LOCK/reapply</code> 目录锁，防止主循环自愈与 logcat 线程同时
+<code>-F</code> 导致规则只加了一半（等待 15 秒仍占用则强制接管）。</li>
+<li>单实例（mkdir 锁 + pid + <code>/proc/&lt;pid&gt;/cmdline</code>
+校验）；启动脚本先 kill 旧实例。</li>
 </ol>
 <p><strong>异常日志</strong>：</p>
-<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">ERROR connect-fail: ... target=... pool=...</span><br><span class="line">ERROR play-fail: ... target=... pool=...</span><br><span class="line">WARN cds-bad: &lt;ip&gt;</span><br><span class="line">WARN nat OUTPUT hook missing, re-added</span><br><span class="line">DNAT &lt;ip&gt;:80 -&gt; &lt;target&gt;:80</span><br><span class="line">reapply: N ips -&gt; target</span><br><span class="line">pool refresh: old -&gt; new targets</span><br><span class="line">target failover: old -&gt; new</span><br><span class="line">no reachable target (keep ...)</span><br><span class="line">WARN logcat exited, restarting</span><br></pre></td></tr></table></figure>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">ERROR connect-fail: ... target=... pool=...</span><br><span class="line">ERROR play-fail: ... target=... pool=...</span><br><span class="line">WARN cds-bad: &lt;ip&gt;</span><br><span class="line">WARN nat OUTPUT hook missing, re-added</span><br><span class="line">WARN stale lock pid &lt;pid&gt;, overriding</span><br><span class="line">WARN chain rules missing (&lt;n&gt;/&lt;m&gt;), reapply</span><br><span class="line">DNAT &lt;ip&gt;:80 -&gt; &lt;target&gt;:80</span><br><span class="line">DNAT &lt;ip&gt;:443 -&gt; &lt;target&gt;:443</span><br><span class="line">reapply: N ips -&gt; target</span><br><span class="line">pool refresh: old -&gt; new targets</span><br><span class="line">target failover: old -&gt; new</span><br><span class="line">no reachable target (keep ...)</span><br><span class="line">WARN logcat exited, restarting</span><br></pre></td></tr></table></figure>
 <p>日志 1MB 上限（实测 1,228,862 B -&gt; 524,625 B）。</p>
 <p><strong>开机自启</strong>：<code>eth0_watchdog.sh</code> 开头启动
 watcher；循环内再检查 watcher 进程和 nat hook。</p>
@@ -2442,8 +2554,9 @@ watcher；循环内再检查 watcher 进程和 nat hook。</p>
 <figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">su 0,0 <span class="built_in">kill</span> $(<span class="built_in">cat</span> /data/local/tmp/netease_cdn.lock/pid)</span><br><span class="line">su 0,0 iptables -t nat -F NECDN</span><br><span class="line">su 0,0 iptables -t nat -D OUTPUT -j NECDN</span><br><span class="line">su 0,0 <span class="built_in">cp</span> /data/local/tmp/eth0_watchdog.sh.bak_20261201 /data/local/tmp/eth0_watchdog.sh</span><br></pre></td></tr></table></figure>
 <p><strong>资源实测</strong>：4 个进程约 4.6 MB RSS，CPU &lt; 0.1%。</p>
 <p><strong>边界</strong>：只处理 <code>*.music.126.net</code> 的
-80；<code>d5/d6:443</code> 是配置/下载域名，当前不
-DNAT，不阻塞音频；VIP/版权失败不是网络问题；池全不可达时用热点兜底。</p>
+<code>:80</code>（音频流）与 <code>:443</code>（d5/d6
+配置/下载）；<code>p1c</code>/<code>p2c</code>
+封面主机不拦；VIP/版权失败不是网络问题；池全不可达时用热点兜底。</p>
 <h2 id="附录-b变更记录">附录 B：变更记录</h2>
 <table>
 <colgroup>
@@ -2555,6 +2668,15 @@ logcat，自动 DNAT 被拒 IP 到 <code>157.255.34.33</code>，目标轮换 + �
 <code>eth0_watchdog</code> 自愈；补 IP 池、开机窗口、logcat 四
 tag；实测删除 hook 后自动补回，播放恢复
 <code>Stream Open Done(0)</code></td>
+</tr>
+<tr>
+<td>2026-12-09（晚）</td>
+<td><strong>第二轮收尾</strong>：重启后不播放，定位到 watcher
+未启动（锁文件残留上一次开机的 pid）+ <code>:443</code> 未覆盖；修锁
+cmdline 校验、链规则自检（<code>ips × 2</code>，20%
+容差）、启动即恢复、<code>reapply</code> 互斥，DNAT 扩到
+<code>80 + 443</code>；实测规则 60 条、<code>d5/d6:443</code>
+拒绝归零、<code>Stream Open Done(0)</code></td>
 </tr>
 </tbody>
 </table>
