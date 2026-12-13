@@ -28,7 +28,7 @@
 <meta property="og:description" content="设备：别克英朗车机，AutoChips AC8317 &#x2F; MT6735，Android 6.0（SDK 23），1024×600 ADB 序列号：408849cb9e8f016c 喜马拉雅包名：com.ximalaya.ting.android.car 文档说明：本文由《车机 eSIM 网络差异分析报告》（2026-10-27）与《车机 eSIM 喜马拉雅播放失败·阶段性诊断结论》（2026-10">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-11-02T01:30:00.000Z">
-<meta property="article:modified_time" content="2026-12-13T13:11:00.000Z">
+<meta property="article:modified_time" content="2026-12-13T14:30:00.000Z">
 <meta property="article:author" content="sunjunior">
 <meta property="article:tag" content="逆向工程, 车机, AC8317, eSIM, DNS, IPv6, 网络分析, Ximalaya, APK补丁, NetEase, CDN, DNAT, TVPN, Tailscale">
 <meta name="twitter:card" content="summary">
@@ -200,7 +200,11 @@ APK</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%
 远程运维通道</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%97%E7%95%99%E4%B8%8E%E6%B3%A8%E6%84%8F"><span class="nav-text">14.6 遗留与注意</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%99%84%E5%BD%95-a%E5%8E%9F%E5%A7%8B%E5%AE%9E%E9%AA%8C%E6%95%B0%E6%8D%AE%E5%AD%98%E6%A1%A3"><span class="nav-text">附录 A：原始实验数据存档</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#a.1-%E8%85%BE%E8%AE%AF%E7%B3%BB-dns-%E5%AE%9E%E6%B5%8B%E6%B8%85%E5%8D%952026-10-24esim-vs-wi-fi"><span class="nav-text">A.1 腾讯系 DNS
 实测清单（2026-10-24，eSIM vs Wi-Fi）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.2-%E5%90%8C-ip-%E6%8D%A2-host-%E6%8D%A2%E9%93%BE%E8%B7%AF%E5%AF%B9%E7%85%A7%E5%8E%9F%E5%A7%8B%E8%A1%A8"><span class="nav-text">A.2 同 IP 换 Host &#x2F;
 换链路对照（原始表）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.3-%E5%96%9C%E9%A9%AC%E6%8B%89%E9%9B%85-cdn-%E8%8A%82%E7%82%B9%E5%8E%9F%E5%A7%8B%E7%9F%A9%E9%98%B5"><span class="nav-text">A.3 喜马拉雅 CDN
-节点原始矩阵</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.4-rst-%E6%8A%A5%E6%96%87%E7%89%B9%E5%BE%81%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95"><span class="nav-text">A.4 RST 报文特征原始记录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.5-%E5%8F%96%E8%AF%81%E8%84%9A%E6%9C%AC%E5%85%A8%E6%96%87%E5%8F%AF%E7%9B%B4%E6%8E%A5%E5%A4%8D%E7%94%A8"><span class="nav-text">A.5 取证脚本全文（可直接复用）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.6-%E8%A1%A5%E4%B8%81%E6%9E%84%E5%BB%BA%E8%84%9A%E6%9C%AC%E8%A6%81%E7%82%B9"><span class="nav-text">A.6 补丁构建脚本要点</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E5%8F%98%E6%9B%B4%E8%AE%B0%E5%BD%95"><span class="nav-text">附录 B：变更记录</span></a></li></ol></div>
+节点原始矩阵</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.4-rst-%E6%8A%A5%E6%96%87%E7%89%B9%E5%BE%81%E5%8E%9F%E5%A7%8B%E8%AE%B0%E5%BD%95"><span class="nav-text">A.4 RST 报文特征原始记录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.5-%E5%8F%96%E8%AF%81%E8%84%9A%E6%9C%AC%E5%85%A8%E6%96%87%E5%8F%AF%E7%9B%B4%E6%8E%A5%E5%A4%8D%E7%94%A8"><span class="nav-text">A.5 取证脚本全文（可直接复用）</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#a.6-%E8%A1%A5%E4%B8%81%E6%9E%84%E5%BB%BA%E8%84%9A%E6%9C%AC%E8%A6%81%E7%82%B9"><span class="nav-text">A.6 补丁构建脚本要点</span></a></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%99%84%E5%BD%95-b%E5%8F%98%E6%9B%B4%E8%AE%B0%E5%BD%95"><span class="nav-text">附录 B：变更记录</span></a></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%99%84%E5%BD%95-cac8317-%E8%BD%A6%E6%9C%BA-tailscale-%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E6%96%B9%E6%A1%882026-12-12"><span class="nav-text">附录
+C：AC8317 车机 Tailscale 开机自启方案（2026-12-12）</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E7%BB%88%E7%8A%B6%E6%80%81"><span class="nav-text">1. 最终状态</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#ssh-%E7%99%BB%E5%BD%95%E6%96%B9%E5%BC%8F%E8%BD%A6%E6%9C%BA%E8%87%AA%E5%B8%A6-dropbear"><span class="nav-text">3. SSH 登录方式（车机自带
+dropbear）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%AC%E9%92%A5%E7%99%BB%E5%BD%95%E6%8E%A8%E8%8D%90"><span class="nav-text">3.1 公钥登录（推荐）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%86%E7%A0%81%E7%99%BB%E5%BD%95"><span class="nav-text">3.2 密码登录</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BF%85%E9%A1%BB%E7%9F%A5%E9%81%93%E7%9A%84%E4%B8%A4%E4%B8%AA%E5%9D%91"><span class="nav-text">4. 必须知道的两个坑</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#go-%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%9C%A8%E8%BF%99%E5%8F%B0%E8%BD%A6%E6%9C%BA%E4%B8%8A%E7%9B%B4%E6%8E%A5-sigill"><span class="nav-text">4.1 Go 二进制在这台车机上直接
+SIGILL</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#install-recovery.sh-%E6%A0%B9%E6%9C%AC%E4%B8%8D%E4%BC%9A%E8%A2%AB%E6%89%A7%E8%A1%8C"><span class="nav-text">4.2
+install-recovery.sh 根本不会被执行</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#toybox-%E7%9A%84%E5%9D%91%E5%86%99%E8%84%9A%E6%9C%AC%E6%97%B6%E8%B8%A9%E7%9A%84"><span class="nav-text">4.3 toybox 的坑（写脚本时踩的）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E7%89%A9"><span class="nav-text">5. 部署物</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BC%80%E6%9C%BA%E9%93%BE%E8%B7%AF"><span class="nav-text">6. 开机链路</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%90%AF%E5%8A%A8%E5%8F%82%E6%95%B0"><span class="nav-text">启动参数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#tun-%E8%AE%BE%E5%A4%87"><span class="nav-text">TUN 设备</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A6%96%E6%AC%A1%E9%83%A8%E7%BD%B2-%E9%87%8D%E6%96%B0%E9%83%A8%E7%BD%B2"><span class="nav-text">7. 首次部署 &#x2F; 重新部署</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%97%A5%E5%B8%B8%E5%91%BD%E4%BB%A4"><span class="nav-text">8. 日常命令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B7%B2%E9%AA%8C%E8%AF%81%E9%A1%B9"><span class="nav-text">9. 已验证项</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%87%8D%E5%90%AF%E9%AA%8C%E8%AF%81"><span class="nav-text">10. 重启验证</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9B%91%E6%8E%A7%E4%B8%8E%E5%AD%98%E6%B4%BB%E4%BF%9D%E9%9A%9C"><span class="nav-text">11. 监控与存活保障</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#ts-guard.sh"><span class="nav-text">11.1 ts-guard.sh</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#eth0_watchdog.sh-%E5%85%9C%E5%BA%95"><span class="nav-text">11.2 eth0_watchdog.sh 兜底</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BC%9A%E4%B8%8D%E4%BC%9A%E8%A2%AB%E7%B3%BB%E7%BB%9F%E6%9D%80%E6%AD%BB"><span class="nav-text">11.3 会不会被系统杀死</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E6%B5%8B"><span class="nav-text">11.4 实测</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9E%E9%80%80"><span class="nav-text">12. 回退</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9"><span class="nav-text">13. 注意事项</span></a></li></ol></li></ol></div>
         </div>
         <!--/noindex-->
 
@@ -303,7 +307,7 @@ APK</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2026-12-13 21:11:00" itemprop="dateModified" datetime="2026-12-13T21:11:00+08:00">2026-12-13</time>
+      <time title="修改时间：2026-12-13 22:30:00" itemprop="dateModified" datetime="2026-12-13T22:30:00+08:00">2026-12-13</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -3286,9 +3290,8 @@ vDSO。把 <code>runtime.vdsoauxv</code> 首指令改成 <code>bx lr</code>
 <li><strong>常用命令</strong>：</li>
 </ol>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">ssh root@100.64.203.103            <span class="comment"># 或客户端配 Host ac8317-car</span></span><br><span class="line">adb connect 100.64.203.103:5555</span><br><span class="line">adb shell sh /data/local/tmp/ts/status.sh</span><br></pre></td></tr></table></figure>
-<p>完整部署文档：<code>C:\Users\John\car-tailscale\docs\ac8317-tailscale-boot.md</code>（ZTE
-手机 <code>/storage/sdcard0/ac8317-tailscale-boot.md</code>
-有副本）。</p>
+<p>完整部署步骤见 <strong>附录 C：AC8317 车机 Tailscale
+开机自启方案</strong>（原 <code>ac8317-tailscale-boot.md</code>）。</p>
 <h3 id="遗留与注意">14.6 遗留与注意</h3>
 <table>
 <colgroup>
@@ -3585,8 +3588,513 @@ eSIM 下可用</td>
 <strong>Tailscale 远程通道</strong>（<code>ac8317-car</code> =
 <code>100.64.203.103</code>），见 §14</td>
 </tr>
+<tr>
+<td>2026-12-13</td>
+<td>将《AC8317 车机 Tailscale 开机自启方案》（原
+<code>ac8317-tailscale-boot.md</code>）并入本文，作为 <strong>附录
+C</strong>，与 §14.5 互链</td>
+</tr>
 </tbody>
 </table>
+<hr />
+<h1 id="附录-cac8317-车机-tailscale-开机自启方案2026-12-12">附录
+C：AC8317 车机 Tailscale 开机自启方案（2026-12-12）</h1>
+<blockquote>
+<p>适用设备：Autochips AC8317 车机（<code>ac83xx_evb</code>，Android 6.0
+/ API 23，armeabi-v7a，userdebug，SELinux Disabled，内核 Linux
+3.18.49+）<br />
+目标：车机作为节点加入 tailnet，让 tailnet 内的设备可以 <code>ssh</code>
+/ <code>adb connect</code> 到车机。<br />
+不安装 sshd、不接管 DNS、不做 exit node。</p>
+</blockquote>
+<hr />
+<h2 id="最终状态">1. 最终状态</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>节点名</td>
+<td><code>ac8317-car</code></td>
+</tr>
+<tr>
+<td>Tailscale IP</td>
+<td><code>100.64.203.103</code></td>
+</tr>
+<tr>
+<td>IPv6</td>
+<td><code>fd7a:115c:a1e0::a033:cb68</code></td>
+</tr>
+<tr>
+<td>账号</td>
+<td><code>sunjunior@</code></td>
+</tr>
+<tr>
+<td>版本</td>
+<td>tailscaled/tailscale 1.106.5（go1.27.4，linux/arm
+静态，GOARM=5）</td>
+</tr>
+<tr>
+<td>模式</td>
+<td>内核
+TUN（<code>tailscale0</code>），RouteAll=false，CorpDNS=false</td>
+</tr>
+<tr>
+<td>已有服务</td>
+<td>dropbear <code>0.0.0.0:22</code>（root）、adbd
+<code>0.0.0.0:5555</code></td>
+</tr>
+<tr>
+<td>SSH 认证</td>
+<td>公钥 + 密码都可用（见第 3 节）</td>
+</tr>
+<tr>
+<td>部署目录</td>
+<td><code>/data/local/tmp/ts</code>（约 70 MB，位于
+/data，重启不丢）</td>
+</tr>
+</tbody>
+</table>
+<p>从 tailnet 内任意设备：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ssh root@100.64.203.103        <span class="comment"># 或 ssh ac8317-car（MagicDNS）</span></span><br><span class="line">adb connect 100.64.203.103:5555</span><br></pre></td></tr></table></figure>
+<hr />
+<h2 id="ssh-登录方式车机自带-dropbear">3. SSH 登录方式（车机自带
+dropbear）</h2>
+<p>车机的 <code>/system/bin/dropbear</code> 不是原版，做了两点适配：</p>
+<ul>
+<li>用 <code>-D /system/etc/dropbear</code> 指定认证目录，公钥文件是
+<code>/system/etc/dropbear/authorized_keys</code>；</li>
+<li>密码不走 <code>/etc/shadow</code>（这个 ROM 里根本没有
+<code>passwd</code> / <code>shadow</code>），而是读
+<code>/system/etc/dropbear/password</code>
+里的<strong>明文密码</strong>。</li>
+</ul>
+<h3 id="公钥登录推荐">3.1 公钥登录（推荐）</h3>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -i ~/.ssh/car_ed25519 root@100.64.203.103</span><br></pre></td></tr></table></figure>
+<p><code>authorized_keys</code> 里当前是
+<code>car_ed25519.pub</code>，指纹：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">SHA256:ljDNcXJW9YGpOYRz4KtuR+zx+0bYpSmNPjmVDE9M5BI  john@pc-for-car</span><br></pre></td></tr></table></figure>
+<blockquote>
+<p>注意：这个文件曾经丢失过（导致公钥登录
+<code>Permission denied (publickey,password)</code>），<br />
+2026-12-12 已按原指纹重新写回。若再丢，把公钥内容写回该文件即可：</p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb push car_ed25519.pub /system/etc/dropbear/authorized_keys</span><br><span class="line">adb shell <span class="string">&quot;chmod 600 /system/etc/dropbear/authorized_keys; chown root:root /system/etc/dropbear/authorized_keys&quot;</span></span><br></pre></td></tr></table></figure>
+<p>目录权限也有要求（dropbear 会校验）：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="string">&quot;chmod 700 /system/etc/dropbear&quot;</span></span><br></pre></td></tr></table></figure>
+<p>错误日志会直接写明，例如：<br />
+<code>/system/etc/dropbear must be owned by user or root, and not writable by group or others</code></p>
+<h3 id="密码登录">3.2 密码登录</h3>
+<p><code>/system/etc/dropbear/password</code> 的内容（8
+字节，含换行）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1314214</span><br></pre></td></tr></table></figure>
+<p>用户名 <code>root</code>。<code>dropbear.log</code>
+里有历史成功记录：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Nov 14 06:18:35 Password auth succeeded for &#x27;root&#x27; from 127.0.0.1</span><br><span class="line">Nov 14 06:21:20 Password auth succeeded for &#x27;root&#x27; from 10.73.250.16</span><br></pre></td></tr></table></figure>
+<p>因为密码是明文落盘、且 root + 22 端口暴露在 tailnet
+内，<strong>日常建议用公钥</strong>；<br />
+密码只作应急（例如换了机器没有私钥时）。要改密码直接改这个文件：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">adb shell <span class="string">&quot;echo &#x27;新密码&#x27; &gt; /system/etc/dropbear/password; chmod 600 /system/etc/dropbear/password&quot;</span></span><br></pre></td></tr></table></figure>
+<hr />
+<h2 id="必须知道的两个坑">4. 必须知道的两个坑</h2>
+<h3 id="go-二进制在这台车机上直接-sigill">4.1 Go 二进制在这台车机上直接
+SIGILL</h3>
+<p><strong>现象</strong>：<code>/data/local/tmp/ts/tailscaled --version</code>
+只输出 <code>Illegal instruction (core dumped)</code>，没有任何 Go
+栈信息。</p>
+<p><strong>排查过程</strong>：</p>
+<ol type="1">
+<li>排除了 CPU/ABI：静态 busybox 能跑；<code>/proc/cpuinfo</code> 是
+Cortex-A7 + neon/vfp/vfpv4；内核有
+<code>/dev/tun</code>（<code>c 10 200</code>）。</li>
+<li>用 Go 交叉编译最小 hello
+程序（<code>GOOS=linux GOARCH=arm GOARM=5/7</code>）复现同样的
+SIGILL。</li>
+<li><code>strace -i</code> 定位到最后一条系统调用是
+<code>uname()</code>，之后 PC 跳到栈上的地址（<code>si_addr</code>
+在高地址）→ 进程在 vDSO 里执行时炸掉。</li>
+<li>结论：Go 1.27 的 ARM runtime 启动时会从 <code>uname()</code> 拿
+<code>AT_SYSINFO_EHDR</code>，调用 <code>runtime.vdsoauxv</code> 解析
+vDSO 并跳进去；这台 3.18 内核给的 vDSO 是 Thumb 代码 /
+结构不兼容，一执行就 SIGILL。</li>
+</ol>
+<p><strong>修复</strong>：把 <code>runtime.vdsoauxv</code>
+的首条指令改成 <code>bx lr</code>（直接返回），Go 就完全不使用
+vDSO，回退到普通系统调用。</p>
+<p>对 1.106.5 这个构建：</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>文件</th>
+<th>符号虚拟地址</th>
+<th>文件偏移</th>
+<th>原字节</th>
+<th>补丁后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tailscaled</code></td>
+<td><code>0x000ACE00</code></td>
+<td><code>0x9CE00</code></td>
+<td><code>08 10 9A E5</code></td>
+<td><code>1E FF 2F E1</code></td>
+</tr>
+<tr>
+<td><code>tailscale</code></td>
+<td><code>0x000B10FC</code></td>
+<td><code>0xA10FC</code></td>
+<td><code>08 10 9A E5</code></td>
+<td><code>1E FF 2F E1</code></td>
+</tr>
+</tbody>
+</table>
+<p>（文件偏移 = 虚拟地址 − <code>0x10000</code>，因为这个 Go EXEC 的首个
+LOAD 段 vaddr 是 <code>0x10000</code>、文件偏移是 0。）</p>
+<p><code>deploy.ps1</code> 会先校验 4 个原字节再打补丁，原始文件保留为
+<code>bin/tailscaled.orig</code> / <code>bin/tailscale.orig</code>。</p>
+<blockquote>
+<p><strong>换版本必须重新定位</strong>：不要直接替换成上游新版二进制，否则会重新
+SIGILL。<br />
+定位方法：<code>llvm-nm 二进制 | grep runtime.vdsoauxv</code>
+得到虚拟地址，再按上面的公式换算文件偏移。</p>
+</blockquote>
+<h3 id="install-recovery.sh-根本不会被执行">4.2
+<code>install-recovery.sh</code> 根本不会被执行</h3>
+<p>早期方案是把 <code>/system/bin/install-recovery.sh</code> 换成
+wrapper，但检查后发现这台 ROM 的 <code>/init.rc</code> 里：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">684:#service flash_recovery /system/bin/install-recovery.sh</span><br><span class="line">685-#    class main</span><br><span class="line">686-#    oneshot</span><br></pre></td></tr></table></figure>
+<p><strong>整段是注释掉的</strong>，所以 install-recovery
+永远不会跑（而且这台机器原本根本没有这个文件，说明厂商就是用别的方式启动）。</p>
+<p>真正会在开机执行的、可用的挂载点是 <code>/init.ac83xx.rc</code>：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">service hk_oem_init /system/bin/hk_oem_init.sh</span><br><span class="line">    class main</span><br><span class="line">    user root</span><br><span class="line">    group sdcard_rw</span><br><span class="line">    oneshot</span><br></pre></td></tr></table></figure>
+<p><code>/system/bin/hk_oem_init.sh</code>
+本身已经带着本机的自定义内容（dropbear 守护、eth0
+看门狗、日志清理等），所以自启采用<strong>在文件末尾追加一段带 marker
+的块</strong>的方式：</p>
+<ul>
+<li>幂等：有 marker 就不重复追加</li>
+<li>可撤销：<code>uninstall.sh</code> 用
+<code>sed -i '/# ===== tailscale-boot/,$d'</code> 删除</li>
+<li>有备份：<code>/data/local/tmp/ts/hk_oem_init.sh.pre-tailscale</code></li>
+</ul>
+<h3 id="toybox-的坑写脚本时踩的">4.3 toybox 的坑（写脚本时踩的）</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题</th>
+<th>表现</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pidof &lt;name&gt;</code></td>
+<td>不认参数，返回系统里<strong>所有</strong> pid</td>
+<td>统一改用 <code>pgrep</code>（<code>pgrep -f</code> 匹配命令行）</td>
+</tr>
+<tr>
+<td>没有 <code>awk</code></td>
+<td><code>awk: not found</code></td>
+<td>脚本里不用 awk，用 <code>cut</code> / <code>sed</code> /
+<code>pgrep</code></td>
+</tr>
+<tr>
+<td><code>pkill -0</code></td>
+<td><code>pkill: Unknown signal '(null)'</code></td>
+<td>用 <code>pgrep</code> 判断存活</td>
+</tr>
+<tr>
+<td><code>adb shell</code> 退出</td>
+<td>同进程组的后台进程全部被杀</td>
+<td>启动脚本自己 <code>setsid</code> 二次脱离，<code>tailscaled</code>
+的 PPID 变成 1</td>
+</tr>
+<tr>
+<td><code>ps</code> 只显示进程名</td>
+<td>匹配不到脚本参数</td>
+<td>用 <code>pgrep -f 'ts-guard.sh'</code> 而不是
+<code>ps | grep ts-guard.sh</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="部署物">5. 部署物</h2>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">/data/local/tmp/ts/</span><br><span class="line">  tailscaled                 38.5 MB，已打 vDSO 补丁</span><br><span class="line">  tailscale                  32.2 MB，已打 vDSO 补丁</span><br><span class="line">  state                      登录状态（不要在运行中删）</span><br><span class="line">  tailscaled.sock            unix socket，权限 0666</span><br><span class="line">  mode                       tun | userspace</span><br><span class="line">  start-tailscaled.sh        启动 daemon（自动 setsid 脱离）</span><br><span class="line">  ts-guard.sh                每 120 秒检查一次，挂了就拉起（单实例）</span><br><span class="line">  boot-hook.sh               开机入口，启动 ts-guard</span><br><span class="line">  install-boot.sh            写/更新开机自启（追加到 hk_oem_init.sh）</span><br><span class="line">  uninstall.sh               停止 + 移除自启，支持 purge</span><br><span class="line">  restart-tailscaled.sh      重启 daemon，支持 --tun / --userspace</span><br><span class="line">  restart-guard.sh           重启守护</span><br><span class="line">  up-tailscale.sh            触发登录</span><br><span class="line">  auth-url.sh                打印待批准链接</span><br><span class="line">  wait-online.sh             阻塞等待上线</span><br><span class="line">  status.sh                  一键状态</span><br><span class="line">  cleanup-stale-hook.sh      清理早期 install-recovery wrapper</span><br><span class="line">  net-relay.sh               临时 TCP 中继（借本机当跳板访问其它 tailnet 节点）</span><br><span class="line">  tailscaled.log / guard.log / boot.log / up.log</span><br><span class="line">  hk_oem_init.sh.pre-tailscale   部署前的原机脚本备份</span><br></pre></td></tr></table></figure>
+<p><code>/data/local/tmp</code> 下还有：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">eth0_watchdog.sh                  ROM 原有 eth0 看门狗，已追加 ts-guard 自愈块</span><br><span class="line">eth0_watchdog.sh.bak_20261212     改动前的备份</span><br></pre></td></tr></table></figure>
+<p>PC
+侧工程目录（<code>C:\Users\John\car-tailscale</code>）：<code>bin/</code>、<code>scripts/</code>、<code>deploy.ps1</code>、<code>README.md</code>、<code>last-login-url.txt</code>。</p>
+<hr />
+<h2 id="开机链路">6. 开机链路</h2>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">init</span><br><span class="line"> └─ /init.ac83xx.rc: service hk_oem_init（class main, root, oneshot）</span><br><span class="line">     └─ /system/bin/hk_oem_init.sh</span><br><span class="line">         └─ 末尾追加的 tailscale-boot 块</span><br><span class="line">             └─ /data/local/tmp/ts/boot-hook.sh</span><br><span class="line">                 └─ setsid /data/local/tmp/ts/ts-guard.sh</span><br><span class="line">                     └─ /data/local/tmp/ts/start-tailscaled.sh   （setsid 自我脱离）</span><br><span class="line">                         └─ tailscaled --tun=tailscale0 --state=... --socket=... --port=41641</span><br></pre></td></tr></table></figure>
+<p>追加到 <code>hk_oem_init.sh</code> 末尾的内容：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># =====================================================================</span></span><br><span class="line"><span class="comment">#  tailscale-boot (managed by /data/local/tmp/ts/install-boot.sh)</span></span><br><span class="line"><span class="comment"># =====================================================================</span></span><br><span class="line"><span class="keyword">if</span> [ -x /data/local/tmp/ts/boot-hook.sh ]; <span class="keyword">then</span></span><br><span class="line">    /system/bin/nohup /system/bin/sh /data/local/tmp/ts/boot-hook.sh &gt;/dev/null 2&gt;&amp;1 &amp;</span><br><span class="line"><span class="keyword">fi</span></span><br></pre></td></tr></table></figure>
+<h3 id="启动参数">启动参数</h3>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">tailscaled \</span><br><span class="line">  --tun=tailscale0 \</span><br><span class="line">  --state=/data/local/tmp/ts/state \</span><br><span class="line">  --socket=/data/local/tmp/ts/tailscaled.sock \</span><br><span class="line">  --port=41641 \</span><br><span class="line">  --no-logs-no-support</span><br></pre></td></tr></table></figure>
+<p>环境：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">HOME=/data/local/tmp/ts</span><br><span class="line">XDG_CACHE_HOME=/data/local/tmp/ts/cache</span><br></pre></td></tr></table></figure>
+<p>（不设置 HOME/XDG_CACHE_HOME 时，从 init 启动会报
+<code>no safe place found to store log state</code>。）</p>
+<h3 id="tun-设备">TUN 设备</h3>
+<p>这台内核没有 <code>/dev/net/tun</code>，只有
+<code>/dev/tun</code>（<code>c 10 200</code>，<code>/proc/misc</code>
+里有 <code>200 tun</code>）。<br />
+<code>start-tailscaled.sh</code> 会在需要时建软链：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">ln</span> -s /dev/tun /dev/net/tun</span><br></pre></td></tr></table></figure>
+<hr />
+<h2 id="首次部署-重新部署">7. 首次部署 / 重新部署</h2>
+<p>在 PC 上：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cd</span> C:\Users\John\car<span class="literal">-tailscale</span></span><br><span class="line">.\deploy.ps1 <span class="literal">-Serial</span> <span class="number">408849</span>cb9e8f016c <span class="literal">-Hostname</span> ac8317<span class="literal">-car</span></span><br></pre></td></tr></table></figure>
+<p>脚本流程：</p>
+<ol type="1">
+<li>找设备、<code>adb root</code>、检查 API/ABI；</li>
+<li>给 <code>bin/</code> 二进制打 vDSO 补丁（已打过则跳过）；</li>
+<li>推送二进制和脚本到 <code>/data/local/tmp/ts</code>；</li>
+<li>建 <code>/dev/net/tun</code> 软链；</li>
+<li>追加开机自启到 <code>hk_oem_init.sh</code>；</li>
+<li>启动 tailscaled 并拉起守护；</li>
+<li>触发登录并打印 <code>https://login.tailscale.com/a/...</code>；</li>
+<li>等节点上线，打印 <code>100.x</code>；</li>
+<li>打印 22/5555 监听情况。</li>
+</ol>
+<p>登录：用 tailnet 内任意设备打开链接批准即可。</p>
+<blockquote>
+<p>这个版本的 CLI 在 stdin 读到 EOF 时会打印 <code>EOF</code>
+并退出等待，但 <strong>daemon 仍然保留待批准的 AuthURL</strong>，<br />
+授权由 daemon 轮询完成，CLI 退出不影响登录。链接过期就再跑一次
+<code>up-tailscale.sh</code>。</p>
+</blockquote>
+<p>想用 auth key（跳过人工批准）：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">.\deploy.ps1 <span class="literal">-AuthKey</span> tskey<span class="literal">-auth-xxxxxxxx</span></span><br></pre></td></tr></table></figure>
+<p>想不动 <code>/system</code>：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">.\deploy.ps1 <span class="literal">-SkipBootHook</span></span><br></pre></td></tr></table></figure>
+<hr />
+<h2 id="日常命令">8. 日常命令</h2>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 一键状态（pid / 节点表 / BackendState / IP / 日志尾巴）</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/status.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 只取 IP</span></span><br><span class="line">adb shell /data/local/tmp/ts/tailscale --socket=/data/local/tmp/ts/tailscaled.sock ip -4</span><br><span class="line"></span><br><span class="line"><span class="comment"># 日志</span></span><br><span class="line">adb shell <span class="built_in">cat</span> /data/local/tmp/ts/tailscaled.log</span><br><span class="line">adb shell <span class="built_in">cat</span> /data/local/tmp/ts/guard.log</span><br><span class="line">adb shell <span class="built_in">cat</span> /data/local/tmp/ts/boot.log</span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启 daemon（保持模式）</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/restart-tailscaled.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 切 userspace 模式（没有 TUN 时）</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/restart-tailscaled.sh --userspace</span><br><span class="line">adb shell /data/local/tmp/ts/tailscale --socket=/data/local/tmp/ts/tailscaled.sock \</span><br><span class="line">  serve --<span class="built_in">bg</span> --tcp=22   tcp://127.0.0.1:22</span><br><span class="line">adb shell /data/local/tmp/ts/tailscale --socket=/data/local/tmp/ts/tailscaled.sock \</span><br><span class="line">  serve --<span class="built_in">bg</span> --tcp=5555 tcp://127.0.0.1:5555</span><br><span class="line"></span><br><span class="line"><span class="comment"># 重启守护</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/restart-guard.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 卸载（保留登录状态）</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/uninstall.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 彻底删除（含 state）</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/uninstall.sh purge</span><br></pre></td></tr></table></figure>
+<hr />
+<h2 id="已验证项">9. 已验证项</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>验证</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tailscaled --version</code></td>
+<td><code>1.106.5</code>，正常</td>
+</tr>
+<tr>
+<td>TUN</td>
+<td><code>tailscale0</code> UP，<code>100.64.203.103/32</code></td>
+</tr>
+<tr>
+<td>登录</td>
+<td>链接批准后 <code>BackendState=Running</code></td>
+</tr>
+<tr>
+<td>tailnet 内 ping</td>
+<td>车机 → <code>100.107.4.30</code>（zte-grand-s）2/2，约 2.1 s（DERP
+中继）</td>
+</tr>
+<tr>
+<td>入站 SSH</td>
+<td>通过自身 tailnet IP 连 22，返回
+<code>SSH-2.0-dropbear_2026.94</code></td>
+</tr>
+<tr>
+<td>入站 ADB</td>
+<td><code>nc 100.64.203.103 5555</code> 连接成功（rc=0）</td>
+</tr>
+<tr>
+<td>自愈</td>
+<td><code>kill -9 tailscaled</code> 后由 guard 拉起，峰测 40 秒，最坏约
+2 分钟（120 秒轮询相位），IP 不变</td>
+</tr>
+<tr>
+<td>守护互保</td>
+<td><code>kill -9 ts-guard</code> 后由 <code>eth0_watchdog.sh</code> 在
+60 秒内拉起（见第 11 节）</td>
+</tr>
+<tr>
+<td>OOM 保护</td>
+<td><code>tailscaled</code> / <code>ts-guard.sh</code> 的
+<code>oom_score_adj</code> = <code>-1000</code>（见第 11 节）</td>
+</tr>
+<tr>
+<td>开机自启</td>
+<td>已验证：重启后 65 秒左右上线，IP 不变（见第 10 节）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="重启验证">10. 重启验证</h2>
+<p>2026-12-12 10:12 做过一次真机重启，结果：</p>
+<ul>
+<li><code>adb wait-for-device</code> 于 10:12:19 回来；</li>
+<li><code>boot.log</code> 里出现
+<code>Sat Dec 12 10:12:33 CST 2026 boot-hook: starting guard</code>（说明
+<code>hk_oem_init.sh</code> 那段被 init 执行了）；</li>
+<li><code>guard.log</code> 里出现
+<code>tailscaled not running -&gt; start</code>；</li>
+<li>约 65 秒后 <code>BackendState=Running</code>，IP 仍是
+<code>100.64.203.103</code>；</li>
+<li>进程：<code>tailscaled pid=377</code>、<code>ts-guard pid=366</code>，两个都是开机拉起的。</li>
+</ul>
+<p>手动复查顺序：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">adb wait-for-device</span><br><span class="line">adb root</span><br><span class="line">adb shell <span class="built_in">cat</span> /data/local/tmp/ts/boot.log      <span class="comment"># boot-hook: starting guard</span></span><br><span class="line">adb shell <span class="built_in">cat</span> /data/local/tmp/ts/guard.log     <span class="comment"># tailscaled not running -&gt; start</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/status.sh      <span class="comment"># BackendState=Running + 100.64.203.103</span></span><br></pre></td></tr></table></figure>
+<p>只要 <code>boot.log</code> 里有
+<code>boot-hook: starting guard</code>，说明 <code>hk_oem_init.sh</code>
+那段被 init 执行了。</p>
+<hr />
+<h2 id="监控与存活保障">11. 监控与存活保障</h2>
+<p>两层看门狗，互相独立：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">init → hk_oem_init.sh → boot-hook.sh → ts-guard.sh ──(每 120s)──&gt; tailscaled</span><br><span class="line">                                          ▲</span><br><span class="line">/data/local/tmp/eth0_watchdog.sh ──(每 60s)──┘   发现 ts-guard 不在就拉起</span><br></pre></td></tr></table></figure>
+<h3 id="ts-guard.sh">11.1 ts-guard.sh</h3>
+<p>每 120 秒一轮：</p>
+<ol type="1">
+<li><code>pgrep tailscaled</code>：进程没了，立刻用
+<code>restart-tailscaled.sh</code> 重启；</li>
+<li>检查 <code>/data/local/tmp/ts/tailscaled.sock</code>
+是否存在：socket 丢了也重启；</li>
+<li>每 5 轮（约 10 分钟）执行一次
+<code>timeout 20 tailscale status</code> 探活：<br />
+daemon 进程在但不响应，连续两次失败才重启（避免偶发抖动）。</li>
+</ol>
+<p>每轮日志写到 <code>/data/local/tmp/ts/guard.log</code>，例如：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">2026-12-12 10:31:02 unhealthy (fails=1 pid=377)</span><br><span class="line">2026-12-12 10:33:04 restarting tailscaled</span><br></pre></td></tr></table></figure>
+<p>单实例：启动时用 <code>pgrep -f ts-guard.sh</code> 排他，自己
+<code>SELF=$$</code> 排除。</p>
+<h3 id="eth0_watchdog.sh-兜底">11.2 eth0_watchdog.sh 兜底</h3>
+<p><code>/data/local/tmp/eth0_watchdog.sh</code> 是 ROM
+原来就有的常驻看门狗（每 60 秒采样 eth0 状态），<br />
+在它的循环里追加了一段幂等检查：</p>
+<figure class="highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># ---- tailscale 守护自愈：ts-guard 不在就重新拉起 ----</span></span><br><span class="line"><span class="keyword">if</span> [ -x /data/local/tmp/ts/ts-guard.sh ]; <span class="keyword">then</span></span><br><span class="line">    <span class="keyword">if</span> ! /system/bin/busybox ps | /system/bin/busybox grep -q <span class="string">&#x27;[t]s-guard.sh&#x27;</span>; <span class="keyword">then</span></span><br><span class="line">        <span class="built_in">log</span> <span class="string">&quot;ts-guard missing, restart&quot;</span></span><br><span class="line">        /system/bin/busybox setsid /system/bin/sh /data/local/tmp/ts/ts-guard.sh \</span><br><span class="line">            &lt; /dev/null &gt; /dev/null 2&gt;&amp;1 &amp;</span><br><span class="line">    <span class="keyword">fi</span></span><br><span class="line"><span class="keyword">fi</span></span><br></pre></td></tr></table></figure>
+<ul>
+<li>原文件备份：<code>/data/local/tmp/eth0_watchdog.sh.bak_20261212</code></li>
+<li>仓库副本：<code>scripts/eth0_watchdog.sh</code>（带这段）</li>
+<li>它只在 <code>sys.boot_completed=1</code> 之后再等 240
+秒才开始循环，所以开机后前几分钟由<br />
+<code>boot-hook.sh</code> 负责，之后两层都在。</li>
+</ul>
+<h3 id="会不会被系统杀死">11.3 会不会被系统杀死</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>场景</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LMK / 内核 OOM</td>
+<td><strong>不会</strong>。<code>tailscaled</code> 和
+<code>ts-guard.sh</code> 的 <code>oom_score_adj</code> 都是
+<code>-1000</code>；本机 LMK adj 表是
+<code>0,58,117,176,529,1000</code>，-1000 永远不是候选</td>
+</tr>
+<tr>
+<td>adb / ssh 断开</td>
+<td>不会。<code>setsid</code> 已脱离会话，PPID=1</td>
+</tr>
+<tr>
+<td>只杀 tailscaled</td>
+<td>120 秒内恢复（实测 40 秒）</td>
+</tr>
+<tr>
+<td>只杀 ts-guard</td>
+<td>60 秒内恢复（eth0_watchdog 拉起）</td>
+</tr>
+<tr>
+<td>两个同时被杀</td>
+<td>只能等下次开机（<code>/init.rc</code> 在 ramdisk
+内，改不了持久化，无法注册 init service）</td>
+</tr>
+<tr>
+<td>守护类“任务清理”按名字杀</td>
+<td>防不住，恢复时间同上</td>
+</tr>
+<tr>
+<td>进程在但卡死</td>
+<td>10 分钟内探活发现并重启</td>
+</tr>
+</tbody>
+</table>
+<p><code>oom_score_adj</code> 不是靠“运行中再改”实现的，而是：</p>
+<ul>
+<li>init 派生的进程默认继承 <code>-1000</code>（实测
+<code>hk_oem_init.sh → boot-hook.sh → ts-guard.sh</code>
+这条链上的进程都是 -1000）；</li>
+<li><code>start-tailscaled.sh</code> 在 <code>exec tailscaled</code>
+之前显式写 <code>/proc/self/oom_score_adj = -1000</code>，<br />
+这样从 adb/ssh 手动启动的实例也受保护；</li>
+<li><code>ts-guard.sh</code> 开头同样给自己写一次。</li>
+</ul>
+<h3 id="实测">11.4 实测</h3>
+<ul>
+<li>2026-12-12 10:10 <code>kill -9 tailscaled</code> → 40
+秒后新进程起来，IP 不变；</li>
+<li>2026-12-12 10:29 再测一次 <code>kill -9 tailscaled</code> → 115
+秒恢复（guard 的 120 秒轮询相位决定，最坏约 2 分钟）；</li>
+<li>2026-12-12 10:27 <code>kill -9 ts-guard</code> → 40 秒内被
+<code>eth0_watchdog.sh</code> 拉起；</li>
+<li>2026-12-12 重启验证：重启后 <code>tailscaled</code> 和
+<code>ts-guard</code> 的 <code>oom_score_adj</code> 都是 -1000。</li>
+</ul>
+<hr />
+<h2 id="回退">12. 回退</h2>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 停止 tailscale、删掉 hk_oem_init.sh 里追加的块，保留登录状态</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/uninstall.sh</span><br><span class="line"></span><br><span class="line"><span class="comment"># 连 state 一起删，恢复出厂般的干净状态</span></span><br><span class="line">adb shell sh /data/local/tmp/ts/uninstall.sh purge</span><br></pre></td></tr></table></figure>
+<p>如果只想临时关掉而不动 <code>/system</code>：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">adb shell pkill -f ts-guard.sh</span><br><span class="line">adb shell pkill tailscaled</span><br></pre></td></tr></table></figure>
+<p>（下次开机还会被 <code>hk_oem_init.sh</code> 拉起来。）</p>
+<hr />
+<h2 id="注意事项">13. 注意事项</h2>
+<ul>
+<li><strong>安全</strong>：车机 root + dropbear 22 + adbd 5555 都暴露在
+tailnet 内。建议在 Tailscale ACL 里给 <code>ac8317-car</code> 打
+tag，只允许自己的设备访问 22/5555。</li>
+<li><strong>功耗</strong>：guard 每 120
+秒醒一次，开销极小；熄火断电后无所谓。</li>
+<li><strong>DNS</strong>：<code>--accept-dns=false</code>，避免
+tailscaled 改车机 DNS 影响车机自带应用。</li>
+<li><strong>netfilter</strong>：默认模式在部分 Android 上会报
+<code>setting up filter/ts-input: no such file or directory</code>，不影响互通；若起不来可加
+<code>--netfilter-mode=off</code>。</li>
+<li><strong>不要手删 state</strong>：删了就得重新批准一次登录。</li>
+<li><strong>换二进制版本</strong>：必须重新做 vDSO 补丁（见 4.1）。</li>
+</ul>
+<hr />
+<p><em>文档生成时间：2026-12-12</em></p>
 
     </div>
 
